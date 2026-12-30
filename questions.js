@@ -196,7 +196,7 @@ export const QUESTIONS = [
     topic: '分數（一）',
     type: 'fraction',
     inComprehensive: true,
-    prompt: '一塊薄餅平均分成 8 份，阿好吃了 2/8 塊，哥哥吃了 3/8 塊，兩人共吃了這塊薄餅的幾分之幾？',
+    prompt: '一塊薄餅平均分成 8 份，妹妹吃了 2/8 塊，哥哥吃了 3/8 塊，兩人共吃了這塊薄餅的幾分之幾？',
     answer: { n: 5, d: 8 },
     steps: [
       '求「共吃了多少」要用加法：2/8 + 3/8。',
@@ -262,7 +262,7 @@ export const QUESTIONS = [
     type: 'number',
     inComprehensive: true,
     svg: () => drawClock(9, 15),
-    prompt: '右面鐘面顯示現在是上午 9 時 15 分，圖書館在上午 10 時正開門，阿好還要等多少分鐘？',
+    prompt: '右面鐘面顯示現在是上午 9 時 15 分，圖書館在上午 10 時正開門，小明還要等多少分鐘？',
     answer: 45,
     unit: '分鐘',
     steps: [
@@ -308,7 +308,7 @@ export const QUESTIONS = [
     topic: '貨幣（二）',
     type: 'choice',
     inComprehensive: true,
-    prompt: '一本故事書售價 38 元 5 角，阿好付了一張 50 元紙幣，應找回多少？',
+    prompt: '一本故事書售價 38 元 5 角，小美付了一張 50 元紙幣，應找回多少？',
     options: ['11 元 5 角', '12 元 5 角', '18 元 5 角', '21 元 5 角'],
     answer: '11 元 5 角',
     steps: [
@@ -524,7 +524,7 @@ export const QUESTIONS = [
     topic: '時間（三）',
     type: 'number',
     inComprehensive: false,
-    prompt: '阿好跑完一圈用了 2 分 15 秒，即是多少秒？',
+    prompt: '志明跑完一圈用了 2 分 15 秒，即是多少秒？',
     answer: 135,
     unit: '秒',
     steps: [

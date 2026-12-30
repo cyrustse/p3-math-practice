@@ -134,7 +134,7 @@ function renderCurrentQuestion() {
         <div class="summary-card">
           <div style="font-size:3rem">🎉</div>
           <h2>錯題重溫本暫時清空！</h2>
-          <p style="color:#64748b;margin:10px 0 20px;">阿好暫時冇錯題需要重溫，做得非常好！</p>
+          <p style="color:#64748b;margin:10px 0 20px;">暫時冇錯題需要重溫，做得非常好！</p>
           <button class="btn-primary" id="backToCompBtn">去做綜合 25 題練習</button>
         </div>
       `;
@@ -328,7 +328,7 @@ function handleSubmit() {
   const praise =
     state.streak >= 3
       ? `🌟 好犀利！連對 ${state.streak} 題，加 1 粒星！`
-      : '🎉 答啱喇！阿好做得好好，加 1 粒星！';
+      : '🎉 答啱喇！做得好好，加 1 粒星！';
 
   fb.innerHTML = `
     <div class="feedback-title">${isCorrect ? praise : `💡 差少少呀！正確答案係：${formatAnswerText(q)}`}</div>
@@ -348,7 +348,7 @@ function renderSummary() {
   const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
 
   let msg = '繼續努力，多溫習錯題一定會越做越好！💪';
-  if (pct >= 90) msg = '太出色喇阿好！小三數學難唔到你！🏆';
+  if (pct >= 90) msg = '太出色喇！小三數學難唔到你！🏆';
   else if (pct >= 75) msg = '表現好好！睇返答錯嘅題目就更完美！🌟';
 
   const breakdownHtml = Object.values(STRAND_META)
@@ -512,7 +512,7 @@ function generatePrintSheet(withAnswers) {
     <div class="print-header">
       <h1>香港小學三年級數學科綜合練習卷</h1>
       <div class="print-meta">
-        <span>姓名：阿好</span>
+        <span>姓名：____________</span>
         <span>日期：____ 年 ____ 月 ____ 日</span>
         <span>得分：______ / ${compQuestions.length}</span>
       </div>
