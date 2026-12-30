@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌟 阿好嘅小三數學樂園 | 香港教育局課程標準</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌟</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="no-print">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <h1>🌟 阿好嘅小三數學樂園</h1>
+          <p>跟足香港教育局《數學教育學習領域課程指引》小三課程</p>
+        </div>
+        <div class="stats-pills">
+          <div class="stat-pill" title="累積星星">⭐ <span id="starCount">0</span> 粒星</div>
+          <div class="stat-pill" title="連續答對">🔥 連對 <span id="streakCount">0</span></div>
+          <div class="stat-pill" title="錯題本數目">📕 錯題 <span id="wrongCountBadge">0</span></div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="學習模式">
+      <button class="nav-btn active" data-mode="comprehensive">📝 綜合 25 題練習</button>
+      <button class="nav-btn" data-mode="topic">📚 按課題溫習</button>
+      <button class="nav-btn" data-mode="wrong">
+        📕 錯題重溫本 <span class="badge-count" id="navWrongBadge">0</span>
+      </button>
+      <button class="nav-btn" id="openPrintModalBtn">🖨️ 列印 A4 試卷</button>
+    </nav>
+
+    <section id="topicPanel" class="topic-panel hidden">
+      <div class="strand-tabs" id="strandTabs"></div>
+      <div class="notes-card" id="strandNotesCard"></div>
+    </section>
+
+    <main class="workspace">
+      <section class="card" id="questionArea">
+        <!-- 動態載入題目或成績單 -->
+      </section>
+
+      <aside class="card scratchpad-card">
+        <div class="scratch-header">
+          <h2>✏️ 草稿紙／直式畫板</h2>
+          <div class="scratch-tools">
+            <button class="color-dot active" data-color="#1e3a8a" style="background:#1e3a8a" title="藍色筆"></button>
+            <button class="color-dot" data-color="#dc2626" style="background:#dc2626" title="紅色筆"></button>
+            <button class="color-dot" data-color="#0f172a" style="background:#0f172a" title="黑色筆"></button>
+            <button class="tool-btn" id="eraserBtn">🧽 擦膠</button>
+            <button class="tool-btn" id="clearCanvasBtn">🧹 清除</button>
+          </div>
+        </div>
+        <canvas id="scratchCanvas"></canvas>
+        <p style="font-size:0.82rem;color:#64748b;margin-top:8px;">
+          提示：可以用手指、Apple Pencil 或滑鼠喺格仔紙上寫直式計數！
+        </p>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 列印選項彈窗 -->
+  <div id="printModal" class="modal-backdrop hidden no-print">
+    <div class="modal-box">
+      <h3>🖨️ 選擇列印 A4 試卷版本</h3>
+      <p style="color:#64748b;font-size:0.94rem;">
+        會將「綜合 25 題練習」（連同所有圖表）排版成整齊嘅 A4 試卷。
+      </p>
+      <div class="modal-actions">
+        <button class="btn-primary" id="printStudentBtn">📄 純試題卷（學生做題用，留空答題位）</button>
+        <button class="btn-success" id="printTeacherBtn">✅ 連答案及詳細解析卷（家長對答案用）</button>
+        <button class="btn-secondary" id="closePrintModalBtn">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- A4 列印專用區 -->
+  <div id="print-area"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
