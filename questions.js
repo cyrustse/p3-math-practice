@@ -849,5 +849,1627 @@ export const QUESTIONS = [
       '人數由多到少排列：蘋果 (14) > 士多啤梨 (12) > 橙 (8) > 香蕉 (6) > 提子 (4)。',
       '排在第三位的是「橙」。'
     ]
+  },
+  {
+      "id": "q51",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "五位數",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "在五位數「37 649」中，數字「3」代表多少？",
+      "options": [
+          "300",
+          "3000",
+          "30 000",
+          "30"
+      ],
+      "answer": "30 000",
+      "steps": [
+          "數字「3」在「萬位」上。",
+          "所以它代表 30 000。"
+      ]
+  },
+  {
+      "id": "q52",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "五位數",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "在五位數「62 915」中，數字「9」代表多少？",
+      "options": [
+          "90",
+          "900",
+          "9000",
+          "90 000"
+      ],
+      "answer": "900",
+      "steps": [
+          "數字「9」在「百位」上。",
+          "所以它代表 900。"
+      ]
+  },
+  {
+      "id": "q53",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "五位數",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "在五位數「85 402」中，數字「5」代表多少？",
+      "options": [
+          "50",
+          "500",
+          "5000",
+          "50 000"
+      ],
+      "answer": "5000",
+      "steps": [
+          "數字「5」在「千位」上。",
+          "所以它代表 5000。"
+      ]
+  },
+  {
+      "id": "q54",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "五位數",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "在五位數「19 374」中，數字「7」代表多少？",
+      "options": [
+          "7",
+          "70",
+          "700",
+          "7000"
+      ],
+      "answer": "70",
+      "steps": [
+          "數字「7」在「十位」上。",
+          "所以它代表 70。"
+      ]
+  },
+  {
+      "id": "q55",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "五位數",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "用數字卡 3、0、5、8、2 組成一個「最大」的五位數，這個數是多少？",
+      "answer": 85320,
+      "unit": "",
+      "steps": [
+          "把數字由大到小排列：8、5、3、2、0，得 85320。"
+      ]
+  },
+  {
+      "id": "q56",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "五位數",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "用數字卡 7、1、0、4、9 組成一個「最小」的五位數，這個數是多少？",
+      "answer": 10479,
+      "unit": "",
+      "steps": [
+          "萬位放最小的非零數字 1，其餘由小到大排：0、4、7、9，得 10479。"
+      ]
+  },
+  {
+      "id": "q57",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "五位數",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "用數字卡 6、0、2、9、3 組成一個「最小」的五位數，這個數是多少？",
+      "answer": 20369,
+      "unit": "",
+      "steps": [
+          "萬位放最小的非零數字 2，其餘由小到大排：0、3、6、9，得 20369。"
+      ]
+  },
+  {
+      "id": "q58",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "五位數",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "用數字卡 5、4、1、8、0 組成一個「最大」的五位數，這個數是多少？",
+      "answer": 85410,
+      "unit": "",
+      "steps": [
+          "把數字由大到小排列：8、5、4、1、0，得 85410。"
+      ]
+  },
+  {
+      "id": "q59",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "五位數",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "「四萬零八百零五」寫作阿拉伯數字是多少？",
+      "options": [
+          "40 850",
+          "40 805",
+          "48 005",
+          "40 085"
+      ],
+      "answer": "40 805",
+      "steps": [
+          "萬位是 4，千位是 0，百位是 8，十位是 0，個位是 5，合起來是 40 805。"
+      ]
+  },
+  {
+      "id": "q60",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "五位數",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "下列哪一個數最接近 60 000？",
+      "options": [
+          "58 900",
+          "59 950",
+          "60 200",
+          "61 000"
+      ],
+      "answer": "59 950",
+      "steps": [
+          "59 950 與 60 000 只相差 50，比其他選項更接近 60 000。"
+      ]
+  },
+  {
+      "id": "q61",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "乘法（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "計算：48 × 6 = ？",
+      "answer": 288,
+      "unit": "",
+      "steps": [
+          "用直式把 48 乘以 6，留意個位及十位的進位。",
+          "48 × 6 = 288。"
+      ]
+  },
+  {
+      "id": "q62",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "乘法（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "計算：73 × 8 = ？",
+      "answer": 584,
+      "unit": "",
+      "steps": [
+          "用直式把 73 乘以 8，留意個位及十位的進位。",
+          "73 × 8 = 584。"
+      ]
+  },
+  {
+      "id": "q63",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "乘法（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "計算：89 × 5 = ？",
+      "answer": 445,
+      "unit": "",
+      "steps": [
+          "用直式把 89 乘以 5，留意個位及十位的進位。",
+          "89 × 5 = 445。"
+      ]
+  },
+  {
+      "id": "q64",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "乘法（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "計算：134 × 7 = ？",
+      "answer": 938,
+      "unit": "",
+      "steps": [
+          "用直式把 134 乘以 7，留意個位及十位的進位。",
+          "134 × 7 = 938。"
+      ]
+  },
+  {
+      "id": "q65",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "乘法（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "計算：206 × 9 = ？",
+      "answer": 1854,
+      "unit": "",
+      "steps": [
+          "用直式把 206 乘以 9，留意個位及十位的進位。",
+          "206 × 9 = 1854。"
+      ]
+  },
+  {
+      "id": "q66",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "乘法（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "計算：315 × 4 = ？",
+      "answer": 1260,
+      "unit": "",
+      "steps": [
+          "用直式把 315 乘以 4，留意個位及十位的進位。",
+          "315 × 4 = 1260。"
+      ]
+  },
+  {
+      "id": "q67",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "乘法（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "計算：428 × 3 = ？",
+      "answer": 1284,
+      "unit": "",
+      "steps": [
+          "用直式把 428 乘以 3，留意個位及十位的進位。",
+          "428 × 3 = 1284。"
+      ]
+  },
+  {
+      "id": "q68",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "乘法（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "計算：509 × 6 = ？",
+      "answer": 3054,
+      "unit": "",
+      "steps": [
+          "用直式把 509 乘以 6，留意個位及十位的進位。",
+          "509 × 6 = 3054。"
+      ]
+  },
+  {
+      "id": "q69",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "乘法（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "一張戲票售 145 元，爸爸買了 5 張戲票，一共要付多少元？",
+      "answer": 725,
+      "unit": "元",
+      "steps": [
+          "列式：145 × 5 = 725（元）。"
+      ]
+  },
+  {
+      "id": "q70",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "乘法（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "麵包店每天烤製 238 個菠蘿包，一星期（7 天）共烤製菠蘿包多少個？",
+      "answer": 1666,
+      "unit": "個",
+      "steps": [
+          "一星期有 7 天，列式：238 × 7 = 1666（個）。"
+      ]
+  },
+  {
+      "id": "q71",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "除法（一）",
+      "type": "div_rem",
+      "inComprehensive": false,
+      "prompt": "計算：87 ÷ 4 = ？",
+      "answer": {
+          "q": 21,
+          "r": 3
+      },
+      "steps": [
+          "用直式計算 87 ÷ 4：4 × 21 = 84。",
+          "餘數：87 − 84 = 3，所以商是 21，餘數是 3。"
+      ]
+  },
+  {
+      "id": "q72",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "除法（一）",
+      "type": "div_rem",
+      "inComprehensive": false,
+      "prompt": "計算：95 ÷ 6 = ？",
+      "answer": {
+          "q": 15,
+          "r": 5
+      },
+      "steps": [
+          "用直式計算 95 ÷ 6：6 × 15 = 90。",
+          "餘數：95 − 90 = 5，所以商是 15，餘數是 5。"
+      ]
+  },
+  {
+      "id": "q73",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "除法（一）",
+      "type": "div_rem",
+      "inComprehensive": false,
+      "prompt": "計算：149 ÷ 3 = ？",
+      "answer": {
+          "q": 49,
+          "r": 2
+      },
+      "steps": [
+          "用直式計算 149 ÷ 3：3 × 49 = 147。",
+          "餘數：149 − 147 = 2，所以商是 49，餘數是 2。"
+      ]
+  },
+  {
+      "id": "q74",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "除法（一）",
+      "type": "div_rem",
+      "inComprehensive": false,
+      "prompt": "計算：275 ÷ 4 = ？",
+      "answer": {
+          "q": 68,
+          "r": 3
+      },
+      "steps": [
+          "用直式計算 275 ÷ 4：4 × 68 = 272。",
+          "餘數：275 − 272 = 3，所以商是 68，餘數是 3。"
+      ]
+  },
+  {
+      "id": "q75",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "除法（一）",
+      "type": "div_rem",
+      "inComprehensive": false,
+      "prompt": "計算：386 ÷ 7 = ？",
+      "answer": {
+          "q": 55,
+          "r": 1
+      },
+      "steps": [
+          "用直式計算 386 ÷ 7：7 × 55 = 385。",
+          "餘數：386 − 385 = 1，所以商是 55，餘數是 1。"
+      ]
+  },
+  {
+      "id": "q76",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "除法（一）",
+      "type": "div_rem",
+      "inComprehensive": false,
+      "prompt": "計算：419 ÷ 8 = ？",
+      "answer": {
+          "q": 52,
+          "r": 3
+      },
+      "steps": [
+          "用直式計算 419 ÷ 8：8 × 52 = 416。",
+          "餘數：419 − 416 = 3，所以商是 52，餘數是 3。"
+      ]
+  },
+  {
+      "id": "q77",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "除法（一）",
+      "type": "div_rem",
+      "inComprehensive": false,
+      "prompt": "計算：527 ÷ 9 = ？",
+      "answer": {
+          "q": 58,
+          "r": 5
+      },
+      "steps": [
+          "用直式計算 527 ÷ 9：9 × 58 = 522。",
+          "餘數：527 − 522 = 5，所以商是 58，餘數是 5。"
+      ]
+  },
+  {
+      "id": "q78",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "除法（一）",
+      "type": "div_rem",
+      "inComprehensive": false,
+      "prompt": "計算：614 ÷ 5 = ？",
+      "answer": {
+          "q": 122,
+          "r": 4
+      },
+      "steps": [
+          "用直式計算 614 ÷ 5：5 × 122 = 610。",
+          "餘數：614 − 610 = 4，所以商是 122，餘數是 4。"
+      ]
+  },
+  {
+      "id": "q79",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "除法（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "老師有 246 枝鉛筆，平均分給 6 組同學，每組可分得鉛筆多少枝？",
+      "answer": 41,
+      "unit": "枝",
+      "steps": [
+          "列式：246 ÷ 6 = 41（枝）。"
+      ]
+  },
+  {
+      "id": "q80",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "除法（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "把 185 個蘋果每 8 個裝成一盒，最多可以裝滿多少盒？",
+      "answer": 23,
+      "unit": "盒",
+      "steps": [
+          "185 ÷ 8 = 23 餘 1，餘下的 1 個不足一盒，所以最多可裝滿 23 盒。"
+      ]
+  },
+  {
+      "id": "q81",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "四則運算（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "計算：150 − 24 × 5 = ？",
+      "answer": 30,
+      "unit": "",
+      "steps": [
+          "先乘除後加減：24 × 5 = 120。",
+          "150 − 120 = 30。"
+      ]
+  },
+  {
+      "id": "q82",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "四則運算（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "計算：(36 + 19) × 4 = ？",
+      "answer": 220,
+      "unit": "",
+      "steps": [
+          "先算括號內：36 + 19 = 55。",
+          "55 × 4 = 220。"
+      ]
+  },
+  {
+      "id": "q83",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "四則運算（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "計算：85 + 17 × 6 = ？",
+      "answer": 187,
+      "unit": "",
+      "steps": [
+          "先乘除後加減：17 × 6 = 102。",
+          "85 + 102 = 187。"
+      ]
+  },
+  {
+      "id": "q84",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "四則運算（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "計算：(100 − 28) × 3 = ？",
+      "answer": 216,
+      "unit": "",
+      "steps": [
+          "先算括號內：100 − 28 = 72。",
+          "72 × 3 = 216。"
+      ]
+  },
+  {
+      "id": "q85",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "四則運算（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "計算：240 − 35 × 6 = ？",
+      "answer": 30,
+      "unit": "",
+      "steps": [
+          "先乘除後加減：35 × 6 = 210。",
+          "240 − 210 = 30。"
+      ]
+  },
+  {
+      "id": "q86",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "四則運算（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "一包貼紙有 12 張，姐姐買了 5 包，送給妹妹 18 張後，還餘貼紙多少張？",
+      "answer": 42,
+      "unit": "張",
+      "steps": [
+          "先計共買了多少張：12 × 5 = 60（張）。",
+          "減去送出的：60 − 18 = 42（張）。"
+      ]
+  },
+  {
+      svg: () => drawFractionCircle(6, 5),
+      "id": "q87",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "分數（一）",
+      "type": "fraction",
+      "inComprehensive": false,
+      "prompt": "觀察下圖，藍色陰影部分佔全圖的幾分之幾？",
+      "answer": {
+          "n": 5,
+          "d": 6
+      },
+      "steps": [
+          "全圖平均分成 6 份，藍色佔 5 份，所以是 5/6。"
+      ]
+  },
+  {
+      svg: () => drawFractionCircle(5, 2),
+      "id": "q88",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "分數（一）",
+      "type": "fraction",
+      "inComprehensive": false,
+      "prompt": "觀察下圖，藍色陰影部分佔全圖的幾分之幾？",
+      "answer": {
+          "n": 2,
+          "d": 5
+      },
+      "steps": [
+          "全圖平均分成 5 份，藍色佔 2 份，所以是 2/5。"
+      ]
+  },
+  {
+      "id": "q89",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "分數（一）",
+      "type": "fraction",
+      "inComprehensive": false,
+      "prompt": "計算：3/7 + 2/7 = ？",
+      "answer": {
+          "n": 5,
+          "d": 7
+      },
+      "steps": [
+          "同分母分數相加，分母 7 不變，分子 3 + 2 = 5，答案是 5/7。"
+      ]
+  },
+  {
+      "id": "q90",
+      "strand": "number",
+      "strandLabel": "數範疇",
+      "topic": "分數（一）",
+      "type": "fraction",
+      "inComprehensive": false,
+      "prompt": "計算：11/12 − 4/12 = ？",
+      "answer": {
+          "n": 7,
+          "d": 12
+      },
+      "steps": [
+          "同分母分數相減，分母 12 不變，分子 11 − 4 = 7，答案是 7/12。"
+      ]
+  },
+  {
+      "id": "q91",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "長度和距離（四）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "單位換算：5 公里 200 米 = ______ 米",
+      "answer": 5200,
+      "unit": "米",
+      "steps": [
+          "1 公里 = 1000 米，5000 + 200 = 5200 米。"
+      ]
+  },
+  {
+      "id": "q92",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "長度和距離（四）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "單位換算：2 公里 8 米 = ______ 米",
+      "answer": 2008,
+      "unit": "米",
+      "steps": [
+          "2 公里 = 2000 米，2000 + 8 = 2008 米。"
+      ]
+  },
+  {
+      "id": "q93",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "長度和距離（四）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "單位換算：7 厘米 3 毫米 = ______ 毫米",
+      "answer": 73,
+      "unit": "毫米",
+      "steps": [
+          "7 厘米 = 70 毫米，70 + 3 = 73 毫米。"
+      ]
+  },
+  {
+      "id": "q94",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "長度和距離（四）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "單位換算：90 毫米 = ______ 厘米",
+      "answer": 9,
+      "unit": "厘米",
+      "steps": [
+          "10 毫米 = 1 厘米，90 ÷ 10 = 9 厘米。"
+      ]
+  },
+  {
+      svg: () => drawRulerPencil(48),
+      "id": "q95",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "長度和距離（四）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "觀察下圖，這支鉛筆的長度是多少毫米 (mm)？",
+      "answer": 48,
+      "unit": "毫米",
+      "steps": [
+          "筆尖對準 4 cm 多 8 小格，即 48 毫米。"
+      ]
+  },
+  {
+      svg: () => drawRulerPencil(72),
+      "id": "q96",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "長度和距離（四）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "觀察下圖，這支鉛筆的長度是多少毫米 (mm)？",
+      "answer": 72,
+      "unit": "毫米",
+      "steps": [
+          "筆尖對準 7 cm 多 2 小格，即 72 毫米。"
+      ]
+  },
+  {
+      svg: () => drawClock(8, 30),
+      "id": "q97",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "時間（四）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "鐘面顯示現在是上午 8 時 30 分，距離上午 9 時正 還有多少分鐘？",
+      "answer": 30,
+      "unit": "分鐘",
+      "steps": [
+          "8 時 30 分到 9 時正經過 30 分鐘。"
+      ]
+  },
+  {
+      svg: () => drawClock(10, 40),
+      "id": "q98",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "時間（四）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "鐘面顯示現在是上午 10 時 40 分，距離上午 11 時正 還有多少分鐘？",
+      "answer": 20,
+      "unit": "分鐘",
+      "steps": [
+          "60 − 40 = 20 分鐘。"
+      ]
+  },
+  {
+      svg: () => drawClock(3, 20),
+      "id": "q99",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "時間（四）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "鐘面顯示現在是上午 3 時 20 分，距離上午 4 時正 還有多少分鐘？",
+      "answer": 40,
+      "unit": "分鐘",
+      "steps": [
+          "60 − 20 = 40 分鐘。"
+      ]
+  },
+  {
+      "id": "q100",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "時間（三）",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "「晚上 9 時 05 分」用 24 小時報時制表示是甚麼？",
+      "options": [
+          "09:05",
+          "19:05",
+          "21:05",
+          "21:50"
+      ],
+      "answer": "21:05",
+      "steps": [
+          "晚上 9 時 + 12 = 21 時，分鐘 05 不變，即 21:05。"
+      ]
+  },
+  {
+      "id": "q101",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "時間（三）",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "24 小時報時制「14:40」是 12 小時報時制的甚麼時候？",
+      "options": [
+          "上午 2 時 40 分",
+          "下午 2 時 40 分",
+          "下午 4 時 40 分",
+          "晚上 10 時 40 分"
+      ],
+      "answer": "下午 2 時 40 分",
+      "steps": [
+          "14 − 12 = 2，所以是下午 2 時 40 分。"
+      ]
+  },
+  {
+      "id": "q102",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "時間（三）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "單位換算：3 分 25 秒 = ______ 秒",
+      "answer": 205,
+      "unit": "秒",
+      "steps": [
+          "3 分鐘 = 180 秒，180 + 25 = 205 秒。"
+      ]
+  },
+  {
+      "id": "q103",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "時間（三）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "140 秒等於 2 分鐘多幾多秒？",
+      "answer": 20,
+      "unit": "秒",
+      "steps": [
+          "2 分鐘 = 120 秒，140 − 120 = 20 秒。"
+      ]
+  },
+  {
+      "id": "q104",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "時間（四）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "小息在上午 10 時 15 分開始，上午 10 時 35 分結束，小息長多少分鐘？",
+      "answer": 20,
+      "unit": "分鐘",
+      "steps": [
+          "35 − 15 = 20 分鐘。"
+      ]
+  },
+  {
+      svg: () => drawBeaker(1000, 400, 100),
+      "id": "q105",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "容量",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "量杯裡現有 400 毫升水，要再倒入多少毫升水，才剛好湊成 1 升？",
+      "answer": 600,
+      "unit": "毫升",
+      "steps": [
+          "1 升 = 1000 毫升，1000 − 400 = 600（毫升）。"
+      ]
+  },
+  {
+      svg: () => drawBeaker(1000, 850, 100),
+      "id": "q106",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "容量",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "量杯裡現有 850 毫升水，要再倒入多少毫升水，才剛好湊成 1 升？",
+      "answer": 150,
+      "unit": "毫升",
+      "steps": [
+          "1000 − 850 = 150（毫升）。"
+      ]
+  },
+  {
+      "id": "q107",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "容量",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "單位換算：3 升 70 毫升 = ______ 毫升",
+      "answer": 3070,
+      "unit": "毫升",
+      "steps": [
+          "3 升 = 3000 毫升，3000 + 70 = 3070 毫升。"
+      ]
+  },
+  {
+      "id": "q108",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "容量",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "一瓶牛奶有 250 毫升，4 瓶這樣的牛奶共有多少毫升？",
+      "answer": 1000,
+      "unit": "毫升",
+      "steps": [
+          "250 × 4 = 1000（毫升），剛好是 1 升。"
+      ]
+  },
+  {
+      "id": "q109",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "容量",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "水壺有 1 升 200 毫升水，喝去 500 毫升後，還餘水多少毫升？",
+      "answer": 700,
+      "unit": "毫升",
+      "steps": [
+          "1 升 200 毫升 = 1200 毫升，1200 − 500 = 700 毫升。"
+      ]
+  },
+  {
+      "id": "q110",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "重量",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "單位換算：4 公斤 60 克 = ______ 克",
+      "answer": 4060,
+      "unit": "克",
+      "steps": [
+          "4 公斤 = 4000 克，4000 + 60 = 4060 克。"
+      ]
+  },
+  {
+      "id": "q111",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "重量",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "一箱橙重 3 公斤 400 克，一箱蘋果重 2 公斤 900 克，兩箱水果共重多少克？",
+      "answer": 6300,
+      "unit": "克",
+      "steps": [
+          "3400 + 2900 = 6300（克）。"
+      ]
+  },
+  {
+      "id": "q112",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "重量",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "一個書包大約重多少？選擇最合理的單位。",
+      "options": [
+          "3 克",
+          "30 克",
+          "3 公斤",
+          "300 公斤"
+      ],
+      "answer": "3 公斤",
+      "steps": [
+          "小學生書包連課本通常約重 2 至 4 公斤。"
+      ]
+  },
+  {
+      "id": "q113",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "重量",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "每個檸檬重 120 克，5 個檸檬共重多少克？",
+      "answer": 600,
+      "unit": "克",
+      "steps": [
+          "120 × 5 = 600（克）。"
+      ]
+  },
+  {
+      "id": "q114",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "重量",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "一隻小狗重 4 公斤，一隻小貓重 2500 克，小狗比小貓重多少克？",
+      "answer": 1500,
+      "unit": "克",
+      "steps": [
+          "4 公斤 = 4000 克，4000 − 2500 = 1500（克）。"
+      ]
+  },
+  {
+      "id": "q115",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "貨幣（二）",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "一個漢堡包售 24 元 5 角，一杯汽水售 12 元 5 角，兩樣共需付多少？",
+      "options": [
+          "36 元",
+          "37 元",
+          "36 元 5 角",
+          "38 元"
+      ],
+      "answer": "37 元",
+      "steps": [
+          "5 角 + 5 角 = 10 角 = 1 元。",
+          "24 元 + 12 元 + 1 元 = 37 元。"
+      ]
+  },
+  {
+      "id": "q116",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "貨幣（二）",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "買一盒顏色筆需 42 元 8 角，付一張 100 元紙幣，應找回多少？",
+      "options": [
+          "57 元 2 角",
+          "58 元 2 角",
+          "67 元 2 角",
+          "57 元 8 角"
+      ],
+      "answer": "57 元 2 角",
+      "steps": [
+          "把 100 元看作 99 元 10 角，10 − 8 = 2 角，99 − 42 = 57 元。"
+      ]
+  },
+  {
+      "id": "q117",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "貨幣（二）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "每張貼紙售 8 元，買 15 張貼紙共需多少元？",
+      "answer": 120,
+      "unit": "元",
+      "steps": [
+          "15 × 8 = 120（元）。"
+      ]
+  },
+  {
+      "id": "q118",
+      "strand": "measures",
+      "strandLabel": "度量範疇",
+      "topic": "貨幣（二）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "媽媽用 100 元買了 4 個相同的麵包，找回 52 元，每個麵包售多少元？",
+      "answer": 12,
+      "unit": "元",
+      "steps": [
+          "先計 4 個麵包總價：100 − 52 = 48（元）。",
+          "每個麵包：48 ÷ 4 = 12（元）。"
+      ]
+  },
+  {
+      svg: () => drawAngle('acute'),
+      "id": "q119",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "角",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "觀察下圖的角，它是一個什麼角？",
+      "options": [
+          "銳角",
+          "直角",
+          "鈍角",
+          "平角"
+      ],
+      "answer": "銳角",
+      "steps": [
+          "這個角比直角小，所以是「銳角」。"
+      ]
+  },
+  {
+      svg: () => drawAngle('right'),
+      "id": "q120",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "角",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "觀察下圖的角，它是一個什麼角？",
+      "answer": "直角",
+      "options": [
+          "銳角",
+          "直角",
+          "鈍角",
+          "周角"
+      ],
+      "steps": [
+          "角上有直角符號（正方形標記），它是 90° 的「直角」。"
+      ]
+  },
+  {
+      "id": "q121",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "角",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "以下哪一個角「比直角大」？",
+      "options": [
+          "銳角",
+          "直角",
+          "鈍角",
+          "以上皆非"
+      ],
+      "answer": "鈍角",
+      "steps": [
+          "鈍角比直角（90°）大，銳角比直角小。"
+      ]
+  },
+  {
+      "id": "q122",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "角",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "一個長方形有多少個直角？",
+      "answer": 4,
+      "unit": "個",
+      "steps": [
+          "長方形的四個內角都是直角，共有 4 個。"
+      ]
+  },
+  {
+      "id": "q123",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "角",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "在時鐘上，3 時正的時針和分針形成什麼角？",
+      "options": [
+          "銳角",
+          "直角",
+          "鈍角",
+          "平角"
+      ],
+      "answer": "直角",
+      "steps": [
+          "3 時正時針指著 3，分針指著 12，剛好成 90° 直角。"
+      ]
+  },
+  {
+      "id": "q124",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "四邊形（二）",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "關於「平行四邊形」和「長方形」，下列哪一句是正確的？",
+      "options": [
+          "長方形是平行四邊形的一種",
+          "平行四邊形一定有四個直角",
+          "梯形是平行四邊形的一種",
+          "正方形不是平行四邊形"
+      ],
+      "answer": "長方形是平行四邊形的一種",
+      "steps": [
+          "長方形有兩組對邊平行，完全符合平行四邊形的定義，所以長方形是平行四邊形的一種。"
+      ]
+  },
+  {
+      "id": "q125",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "四邊形（二）",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "以下哪種圖形「四條邊長度一定相等，而且有四個直角」？",
+      "options": [
+          "長方形",
+          "平行四邊形",
+          "正方形",
+          "梯形"
+      ],
+      "answer": "正方形",
+      "steps": [
+          "正方形四邊相等且四角均為直角。"
+      ]
+  },
+  {
+      "id": "q126",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "四邊形（二）",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "如果一個四邊形只有「一組」對邊平行，我們不可以把它歸類為以下哪一種？",
+      "options": [
+          "四邊形",
+          "梯形",
+          "平行四邊形",
+          "多邊形"
+      ],
+      "answer": "平行四邊形",
+      "steps": [
+          "平行四邊形必須有「兩組」對邊平行。"
+      ]
+  },
+  {
+      "id": "q127",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "四邊形（二）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "一個長方形的長是 9 厘米，闊是 4 厘米，它的四條邊長度總和是多少厘米？",
+      "answer": 26,
+      "unit": "厘米",
+      "steps": [
+          "長方形對邊相等：9 + 4 + 9 + 4 = 26（厘米）。"
+      ]
+  },
+  {
+      "id": "q128",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "四邊形（二）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "一個正方形的邊長是 7 厘米，它的四條邊長度總和是多少厘米？",
+      "answer": 28,
+      "unit": "厘米",
+      "steps": [
+          "正方形四條邊相等：7 × 4 = 28（厘米）。"
+      ]
+  },
+  {
+      "id": "q129",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "三角形",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "一個三角形的三條邊分別長 6 厘米、6 厘米、8 厘米，它是什麼三角形？",
+      "options": [
+          "等邊三角形",
+          "等腰三角形",
+          "不等邊三角形",
+          "正方形"
+      ],
+      "answer": "等腰三角形",
+      "steps": [
+          "有兩條邊長度相等（6 厘米），所以是等腰三角形。"
+      ]
+  },
+  {
+      "id": "q130",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "三角形",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "一個等邊三角形，它同時也是以下哪一種三角形？",
+      "options": [
+          "等腰三角形",
+          "直角三角形",
+          "鈍角三角形",
+          "不等邊三角形"
+      ],
+      "answer": "等腰三角形",
+      "steps": [
+          "等邊三角形三條邊相等，當然也滿足「至少有兩條邊相等」，所以它也是等腰三角形的一種！"
+      ]
+  },
+  {
+      "id": "q131",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "三角形",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "一個等邊三角形的每條邊長 9 厘米，三條邊總長是多少厘米？",
+      "answer": 27,
+      "unit": "厘米",
+      "steps": [
+          "9 × 3 = 27（厘米）。"
+      ]
+  },
+  {
+      "id": "q132",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "三角形",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "一個三角形的三條邊分別長 3 厘米、4 厘米、5 厘米，且有一個直角，它是什麼三角形？",
+      "options": [
+          "等邊三角形",
+          "等腰三角形",
+          "直角三角形",
+          "鈍角三角形"
+      ],
+      "answer": "直角三角形",
+      "steps": [
+          "有一個直角的三角形叫做「直角三角形」。"
+      ]
+  },
+  {
+      "id": "q133",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "三角形",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "用 3 根長度都是 8 厘米的小棒首尾相連，可以砌出什麼圖形？",
+      "options": [
+          "等腰直角三角形",
+          "等邊三角形",
+          "正方形",
+          "不等邊三角形"
+      ],
+      "answer": "等邊三角形",
+      "steps": [
+          "三條邊一樣長，砌出等邊三角形。"
+      ]
+  },
+  {
+      svg: () => drawCompassMap(),
+      "id": "q134",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "方向和位置（二）",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "觀察方向圖，港鐵站在學校的哪一個方向？",
+      "options": [
+          "東",
+          "南",
+          "西",
+          "北"
+      ],
+      "answer": "南",
+      "steps": [
+          "港鐵站在學校的正下方，對應指南針的「南」方。"
+      ]
+  },
+  {
+      svg: () => drawCompassMap(),
+      "id": "q135",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "方向和位置（二）",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "觀察方向圖，學校在公園的哪一個方向？",
+      "options": [
+          "東",
+          "南",
+          "西",
+          "北"
+      ],
+      "answer": "東",
+      "steps": [
+          "學校在公園的右面，所以學校在公園的「東」面。"
+      ]
+  },
+  {
+      "id": "q136",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "方向和位置（二）",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "小美面向「北」方站立，她向左轉一個直角後，會面向哪一個方向？",
+      "options": [
+          "東",
+          "南",
+          "西",
+          "北"
+      ],
+      "answer": "西",
+      "steps": [
+          "面向北，左邊是「西」，右邊是「東」。"
+      ]
+  },
+  {
+      "id": "q137",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "方向和位置（二）",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "志華面向「南」方站立，他向後轉（轉半個圈）後，會面向哪一個方向？",
+      "options": [
+          "東",
+          "南",
+          "西",
+          "北"
+      ],
+      "answer": "北",
+      "steps": [
+          "「南」和「北」是相反方向，向後轉即面向「北」。"
+      ]
+  },
+  {
+      "id": "q138",
+      "strand": "shape",
+      "strandLabel": "圖形與空間",
+      "topic": "方向和位置（二）",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "太陽從東邊升起，早上你面向太陽站立時，你的背後是哪一個方向？",
+      "options": [
+          "東",
+          "南",
+          "西",
+          "北"
+      ],
+      "answer": "西",
+      "steps": [
+          "面向東時，背後是相反方向「西」。"
+      ]
+  },
+  {
+      svg: () => drawBarChart(),
+      "id": "q139",
+      "strand": "data",
+      "strandLabel": "數據處理",
+      "topic": "棒形圖（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "觀察棒形圖，喜歡「蘋果」的同學有多少人？",
+      "answer": 14,
+      "unit": "人",
+      "steps": [
+          "「蘋果」的棒形頂端對齊縱軸的 14，所以有 14 人。"
+      ]
+  },
+  {
+      svg: () => drawBarChart(),
+      "id": "q140",
+      "strand": "data",
+      "strandLabel": "數據處理",
+      "topic": "棒形圖（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "觀察棒形圖，喜歡「橙」的同學有多少人？",
+      "answer": 8,
+      "unit": "人",
+      "steps": [
+          "「橙」的棒形頂端對齊縱軸的 8，所以有 8 人。"
+      ]
+  },
+  {
+      svg: () => drawBarChart(),
+      "id": "q141",
+      "strand": "data",
+      "strandLabel": "數據處理",
+      "topic": "棒形圖（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "觀察棒形圖，喜歡「香蕉」的同學有多少人？",
+      "answer": 6,
+      "unit": "人",
+      "steps": [
+          "「香蕉」的棒形頂端對齊縱軸的 6，所以有 6 人。"
+      ]
+  },
+  {
+      svg: () => drawBarChart(),
+      "id": "q142",
+      "strand": "data",
+      "strandLabel": "數據處理",
+      "topic": "棒形圖（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "觀察棒形圖，喜歡「提子」的同學有多少人？",
+      "answer": 4,
+      "unit": "人",
+      "steps": [
+          "「提子」的棒形頂端對齊縱軸的 4，所以有 4 人。"
+      ]
+  },
+  {
+      svg: () => drawBarChart(),
+      "id": "q143",
+      "strand": "data",
+      "strandLabel": "數據處理",
+      "topic": "棒形圖（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "觀察棒形圖，喜歡「士多啤梨」的人數是喜歡「香蕉」的多少倍？",
+      "answer": 2,
+      "unit": "倍",
+      "steps": [
+          "士多啤梨有 12 人，香蕉有 6 人，12 ÷ 6 = 2（倍）。"
+      ]
+  },
+  {
+      svg: () => drawBarChart(),
+      "id": "q144",
+      "strand": "data",
+      "strandLabel": "數據處理",
+      "topic": "棒形圖（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "觀察棒形圖，喜歡「橙」的人數是喜歡「提子」的多少倍？",
+      "answer": 2,
+      "unit": "倍",
+      "steps": [
+          "橙有 8 人，提子有 4 人，8 ÷ 4 = 2（倍）。"
+      ]
+  },
+  {
+      svg: () => drawBarChart(),
+      "id": "q145",
+      "strand": "data",
+      "strandLabel": "數據處理",
+      "topic": "棒形圖（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "觀察棒形圖，喜歡「蘋果」和「提子」的同學相差多少人？",
+      "answer": 10,
+      "unit": "人",
+      "steps": [
+          "蘋果 14 人，提子 4 人，14 − 4 = 10（人）。"
+      ]
+  },
+  {
+      svg: () => drawBarChart(),
+      "id": "q146",
+      "strand": "data",
+      "strandLabel": "數據處理",
+      "topic": "棒形圖（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "觀察棒形圖，喜歡「士多啤梨」和「提子」的同學共有多少人？",
+      "answer": 16,
+      "unit": "人",
+      "steps": [
+          "12 + 4 = 16（人）。"
+      ]
+  },
+  {
+      svg: () => drawBarChart(),
+      "id": "q147",
+      "strand": "data",
+      "strandLabel": "數據處理",
+      "topic": "棒形圖（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "觀察棒形圖，喜歡「香蕉」和「提子」的同學共有多少人？",
+      "answer": 10,
+      "unit": "人",
+      "steps": [
+          "6 + 4 = 10（人）。"
+      ]
+  },
+  {
+      svg: () => drawBarChart(),
+      "id": "q148",
+      "strand": "data",
+      "strandLabel": "數據處理",
+      "topic": "棒形圖（一）",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "觀察棒形圖，縱軸每一大格代表多少人？",
+      "options": [
+          "1 人",
+          "2 人",
+          "4 人",
+          "5 人"
+      ],
+      "answer": "2 人",
+      "steps": [
+          "縱軸數字由 0、2、4、6……每次增加 2，所以每格代表 2 人。"
+      ]
+  },
+  {
+      svg: () => drawBarChart(),
+      "id": "q149",
+      "strand": "data",
+      "strandLabel": "數據處理",
+      "topic": "棒形圖（一）",
+      "type": "choice",
+      "inComprehensive": false,
+      "prompt": "如果 3A 班要為派對購買「兩種」最多人喜歡的水果，應該買哪兩種？",
+      "options": [
+          "蘋果和橙",
+          "士多啤梨和橙",
+          "蘋果和士多啤梨",
+          "香蕉和提子"
+      ],
+      "answer": "蘋果和士多啤梨",
+      "steps": [
+          "蘋果（14 人）和士多啤梨（12 人）是人數最多的兩種水果。"
+      ]
+  },
+  {
+      svg: () => drawBarChart(),
+      "id": "q150",
+      "strand": "data",
+      "strandLabel": "數據處理",
+      "topic": "棒形圖（一）",
+      "type": "number",
+      "inComprehensive": false,
+      "prompt": "如果多 2 位新同學加入 3A 班並都選擇「橙」，現在喜歡「橙」的同學有多少人？",
+      "answer": 10,
+      "unit": "人",
+      "steps": [
+          "原本喜歡橙有 8 人，加上 2 位新同學：8 + 2 = 10（人）。"
+      ]
   }
 ];
