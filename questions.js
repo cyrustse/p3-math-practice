@@ -594,5 +594,260 @@ export const QUESTIONS = [
       '喜歡士多啤梨有 12 人，喜歡橙有 8 人。',
       '12 + 8 = 20（人）。'
     ]
+  },
+  {
+    id: 'q34',
+    strand: 'number',
+    strandLabel: '數範疇',
+    topic: '五位數',
+    type: 'choice',
+    inComprehensive: false,
+    prompt: '下列哪一個數比「50 480」大？',
+    options: ['50 408', '49 999', '50 501', '50 099'],
+    answer: '50 501',
+    steps: [
+      '先比較萬位和千位，其中 49 999 萬位只有 4，比 50 480 小。',
+      '其餘三個數萬位和千位都是「50」，再比較百位：50 501 的百位是 5，比 4 大，所以 50 501 > 50 480。'
+    ]
+  },
+  {
+    id: 'q35',
+    strand: 'number',
+    strandLabel: '數範疇',
+    topic: '五位數',
+    type: 'number',
+    inComprehensive: false,
+    prompt: '用數字卡 4、9、0、2、6 組成一個「最大」的五位雙數（偶數），這個數是多少？',
+    answer: 96420,
+    unit: '',
+    steps: [
+      '要組成最大的五位數，把數字由大到小排列：9、6、4、2、0。',
+      '個位是 0，本身就是雙數（偶數），所以答案是 96420。'
+    ]
+  },
+  {
+    id: 'q36',
+    strand: 'number',
+    strandLabel: '數範疇',
+    topic: '乘法（一）',
+    type: 'number',
+    inComprehensive: false,
+    prompt: '每個書架可以放 125 本書，圖書館有 4 個這樣的書架，一共可以放書多少本？',
+    answer: 500,
+    unit: '本',
+    steps: [
+      '列式：125 × 4。',
+      '個位：5 × 4 = 20（寫 0 進 2）；十位：2 × 4 + 2 = 10（寫 0 進 1）；百位：1 × 4 + 1 = 5。',
+      '一共可以放書 500 本。'
+    ]
+  },
+  {
+    id: 'q37',
+    strand: 'number',
+    strandLabel: '數範疇',
+    topic: '除法（一）',
+    type: 'div_rem',
+    inComprehensive: false,
+    prompt: '計算：407 ÷ 5 = ？',
+    answer: { q: 81, r: 2 },
+    steps: [
+      '百位「4」不夠除以 5，看前兩位「40」：5 × 8 = 40，十位商寫 8。',
+      '個位「7」除以 5：5 × 1 = 5，個位商寫 1，餘數 7 − 5 = 2。',
+      '所以商是 81，餘數是 2。'
+    ]
+  },
+  {
+    id: 'q38',
+    strand: 'number',
+    strandLabel: '數範疇',
+    topic: '四則運算（一）',
+    type: 'number',
+    inComprehensive: false,
+    prompt: '計算：28 + 16 × 5 = ？',
+    answer: 108,
+    unit: '',
+    steps: [
+      '混合運算要「先乘除，後加減」，先計 16 × 5 = 80。',
+      '再計 28 + 80 = 108。'
+    ]
+  },
+  {
+    id: 'q39',
+    strand: 'number',
+    strandLabel: '數範疇',
+    topic: '分數（一）',
+    type: 'fraction',
+    inComprehensive: false,
+    prompt: '一盒朱古力有 10 粒，妹妹吃了 3 粒，弟弟吃了 4 粒，兩人共吃了這盒朱古力的幾分之幾？',
+    answer: { n: 7, d: 10 },
+    steps: [
+      '妹妹吃了 3/10 盒，弟弟吃了 4/10 盒。',
+      '同分母分數相加：3/10 + 4/10 = 7/10。'
+    ]
+  },
+  {
+    id: 'q40',
+    strand: 'measures',
+    strandLabel: '度量範疇',
+    topic: '長度和距離（四）',
+    type: 'number',
+    inComprehensive: false,
+    prompt: '單位換算：4 厘米 8 毫米 = ______ 毫米',
+    answer: 48,
+    unit: '毫米',
+    steps: [
+      '1 厘米 = 10 毫米，所以 4 厘米 = 40 毫米。',
+      '40 毫米 + 8 毫米 = 48 毫米。'
+    ]
+  },
+  {
+    id: 'q41',
+    strand: 'measures',
+    strandLabel: '度量範疇',
+    topic: '時間（三）',
+    type: 'choice',
+    inComprehensive: false,
+    prompt: '24 小時報時制「20:10」用 12 小時報時制表示是甚麼時候？',
+    options: ['上午 8 時 10 分', '下午 2 時 10 分', '晚上 8 時 10 分', '晚上 10 時 10 分'],
+    answer: '晚上 8 時 10 分',
+    steps: [
+      '20 時大於 12 時，表示下午／晚上時段。',
+      '20 − 12 = 8，所以是晚上 8 時 10 分。'
+    ]
+  },
+  {
+    id: 'q42',
+    strand: 'measures',
+    strandLabel: '度量範疇',
+    topic: '時間（四）',
+    type: 'choice',
+    inComprehensive: false,
+    prompt: '電影在下午 2 時 30 分開始，片長 1 小時 25 分鐘，電影在什麼時候結束？',
+    options: ['下午 3 時 45 分', '下午 3 時 55 分', '下午 4 時 05 分', '下午 4 時 55 分'],
+    answer: '下午 3 時 55 分',
+    steps: [
+      '時數相加：2 時 + 1 小時 = 3 時。',
+      '分鐘相加：30 分 + 25 分 = 55 分。',
+      '所以結束時間是下午 3 時 55 分。'
+    ]
+  },
+  {
+    id: 'q43',
+    strand: 'measures',
+    strandLabel: '度量範疇',
+    topic: '重量',
+    type: 'number',
+    inComprehensive: false,
+    prompt: '一袋米重 5 公斤，媽媽煮飯用去 1200 克，還餘米多少克？',
+    answer: 3800,
+    unit: '克',
+    steps: [
+      '先把 5 公斤化成克：5 公斤 = 5000 克。',
+      '5000 − 1200 = 3800（克）。'
+    ]
+  },
+  {
+    id: 'q44',
+    strand: 'measures',
+    strandLabel: '度量範疇',
+    topic: '貨幣（二）',
+    type: 'number',
+    inComprehensive: false,
+    prompt: '2 枝原子筆共售 15 元，買 6 枝相同的原子筆需要多少元？',
+    answer: 45,
+    unit: '元',
+    steps: [
+      '6 枝原子筆是 2 枝的 3 倍（6 ÷ 2 = 3）。',
+      '所以價錢也是 15 元的 3 倍：15 × 3 = 45（元）。'
+    ]
+  },
+  {
+    id: 'q45',
+    strand: 'shape',
+    strandLabel: '圖形與空間',
+    topic: '角',
+    type: 'choice',
+    inComprehensive: false,
+    prompt: '一個正方形共有多少個直角？',
+    options: ['1 個', '2 個', '3 個', '4 個'],
+    answer: '4 個',
+    steps: [
+      '正方形的四個內角都是 90° 的直角，所以共有 4 個直角。'
+    ]
+  },
+  {
+    id: 'q46',
+    strand: 'shape',
+    strandLabel: '圖形與空間',
+    topic: '四邊形（二）',
+    type: 'choice',
+    inComprehensive: false,
+    prompt: '下面哪一種四邊形「只有一組對邊平行」？',
+    options: ['長方形', '正方形', '平行四邊形', '梯形'],
+    answer: '梯形',
+    steps: [
+      '梯形只有一組對邊平行；長方形、正方形和平行四邊形都有兩組對邊平行。'
+    ]
+  },
+  {
+    id: 'q47',
+    strand: 'shape',
+    strandLabel: '圖形與空間',
+    topic: '三角形',
+    type: 'choice',
+    inComprehensive: false,
+    prompt: '一個三角形的三條邊分別長 5 厘米、5 厘米、5 厘米，它是什麼三角形？',
+    options: ['等邊三角形', '直角三角形', '不等邊三角形', '鈍角三角形'],
+    answer: '等邊三角形',
+    steps: [
+      '三條邊的長度完全相等（都是 5 厘米）的三角形叫做「等邊三角形」。'
+    ]
+  },
+  {
+    id: 'q48',
+    strand: 'shape',
+    strandLabel: '圖形與空間',
+    topic: '方向和位置（二）',
+    type: 'choice',
+    inComprehensive: false,
+    prompt: '小明面向「東」方站立，他向右轉一個直角後，現在面向哪一個方向？',
+    options: ['北', '南', '西', '東'],
+    answer: '南',
+    steps: [
+      '按順時針方向（向右轉）依次是：北 → 東 → 南 → 西。',
+      '由「東」向右轉一個直角，就是面向「南」。'
+    ]
+  },
+  {
+    id: 'q49',
+    strand: 'data',
+    strandLabel: '數據處理',
+    topic: '棒形圖（一）',
+    type: 'number',
+    inComprehensive: false,
+    svg: () => drawBarChart(),
+    prompt: '觀察「3A 班同學最喜歡的水果」棒形圖，喜歡「蘋果」的人數比喜歡「橙」的多多少人？',
+    answer: 6,
+    unit: '人',
+    steps: [
+      '喜歡蘋果有 14 人，喜歡橙有 8 人。',
+      '14 − 8 = 6（人）。'
+    ]
+  },
+  {
+    id: 'q50',
+    strand: 'data',
+    strandLabel: '數據處理',
+    topic: '棒形圖（一）',
+    type: 'choice',
+    inComprehensive: false,
+    svg: () => drawBarChart(),
+    prompt: '觀察「3A 班同學最喜歡的水果」棒形圖，把水果按喜歡人數「由多到少」排列，排在第三位的是哪種水果？',
+    options: ['士多啤梨', '蘋果', '橙', '香蕉'],
+    answer: '橙',
+    steps: [
+      '人數由多到少排列：蘋果 (14) > 士多啤梨 (12) > 橙 (8) > 香蕉 (6) > 提子 (4)。',
+      '排在第三位的是「橙」。'
+    ]
   }
 ];
