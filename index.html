@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🌟 小三數學樂園 | 香港教育局課程標準</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌟</text></svg>" />
+  <title>🔢 小三數學樂園 | 互動探險島・150 題題庫・遊樂場</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔢</text></svg>" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -12,52 +12,180 @@
     <header class="app-header">
       <div class="header-inner">
         <div class="brand">
-          <h1>🌟 小三數學樂園</h1>
-          <p>跟足香港教育局《數學教育學習領域課程指引》小三課程</p>
+          <h1>🔢 小三數學樂園</h1>
+          <p>香港教育局小三數學課程・互動探險島 × 150 題題庫 × 數學遊樂場</p>
         </div>
-        <div class="stats-pills">
-          <div class="stat-pill" title="累積星星">⭐ <span id="starCount">0</span> 粒星</div>
+        <div class="hud-group">
+          <div class="stat-pill" title="累積星星">⭐ <span id="starCount">0</span></div>
           <div class="stat-pill" title="連續答對">🔥 連對 <span id="streakCount">0</span></div>
-          <div class="stat-pill" title="錯題本數目">📕 錯題 <span id="wrongCountBadge">0</span></div>
+          <div class="stat-pill" title="已解鎖徽章">🏅 <span id="badgeCount">0</span>/5</div>
+          <button class="toggle-btn" id="sfxToggleBtn">🔊 音效：開</button>
         </div>
       </div>
     </header>
 
-    <nav class="nav-bar" aria-label="學習模式">
-      <button class="nav-btn active" data-mode="comprehensive">📝 綜合 25 題練習</button>
-      <button class="nav-btn" data-mode="topic">📚 按課題溫習</button>
-      <button class="nav-btn" data-mode="wrong">
-        📕 錯題重溫本 <span class="badge-count" id="navWrongBadge">0</span>
+    <nav class="nav-bar" aria-label="主要功能">
+      <button class="nav-btn active" data-view="map">🗺️ 數學探險地圖</button>
+      <button class="nav-btn" data-view="bank">📝 150 題題庫與列印</button>
+      <button class="nav-btn" data-view="playground">🧮 自由數學遊樂場</button>
+      <button class="nav-btn" data-view="badges">🏅 我的徽章牆</button>
+      <button class="nav-btn" data-view="wrong">
+        📕 錯題重溫 <span class="badge-count" id="wrongBadge">0</span>
       </button>
-      <button class="nav-btn" id="openPrintModalBtn">🖨️ 列印 A4 試卷</button>
     </nav>
 
-    <section id="topicPanel" class="topic-panel hidden">
-      <div class="strand-tabs" id="strandTabs"></div>
-      <div class="notes-card" id="strandNotesCard"></div>
-    </section>
-
-    <main class="workspace">
-      <section class="card" id="questionArea">
-        <!-- 動態載入題目或成績單 -->
+    <main class="main-container">
+      <!-- 1. 數學探險地圖 (預設) -->
+      <section id="view-map">
+        <div class="map-hero">
+          <h2>🌟 選擇數學探險島開始冒險！</h2>
+          <p>5 大主題島嶼結合「動手數學小遊戲」＋「圖示思考題」，每島答對 5 題以上即解鎖專屬徽章！</p>
+        </div>
+        <div class="stages-grid" id="stagesGrid"></div>
       </section>
 
-      <aside class="card scratchpad-card">
-        <div class="scratch-header">
-          <h2>✏️ 草稿紙／直式畫板</h2>
-          <div class="scratch-tools">
-            <button class="color-dot active" data-color="#1e3a8a" style="background:#1e3a8a" title="藍色筆"></button>
-            <button class="color-dot" data-color="#dc2626" style="background:#dc2626" title="紅色筆"></button>
-            <button class="color-dot" data-color="#0f172a" style="background:#0f172a" title="黑色筆"></button>
-            <button class="tool-btn" id="eraserBtn">🧽 擦膠</button>
-            <button class="tool-btn" id="clearCanvasBtn">🧹 清除</button>
+      <!-- 2. 闖關作答區 (探險島 & 島嶼錯題重溫) -->
+      <section id="view-play" class="hidden">
+        <div class="arena-card" id="arenaCard"></div>
+      </section>
+
+      <!-- 3. 150 題題庫與列印 (保留完整經典練習＋直式畫板＋A4列印) -->
+      <section id="view-bank" class="hidden">
+        <div class="bank-toolbar">
+          <button class="sub-nav-btn active" data-bank-mode="comprehensive">📝 綜合 25 題練習</button>
+          <button class="sub-nav-btn" data-bank-mode="topic">📚 按課題溫習（全部 150 題）</button>
+          <button class="sub-nav-btn print-trigger" id="openPrintModalBtn">🖨️ 列印 A4 試卷</button>
+        </div>
+
+        <div id="topicPanel" class="topic-panel hidden">
+          <div class="strand-tabs" id="strandTabs"></div>
+          <div class="notes-card" id="strandNotesCard"></div>
+        </div>
+
+        <div class="workspace">
+          <section class="card" id="questionArea">
+            <!-- 動態載入 150 題題庫題目或成績單 -->
+          </section>
+
+          <aside class="card scratchpad-card">
+            <div class="scratch-header">
+              <h2>✏️ 草稿紙／直式畫板</h2>
+              <div class="scratch-tools">
+                <button class="color-dot active" data-color="#1e3a8a" style="background:#1e3a8a" title="藍色筆"></button>
+                <button class="color-dot" data-color="#dc2626" style="background:#dc2626" title="紅色筆"></button>
+                <button class="color-dot" data-color="#0f172a" style="background:#0f172a" title="黑色筆"></button>
+                <button class="tool-btn" id="eraserBtn">🧽 擦膠</button>
+                <button class="tool-btn" id="clearCanvasBtn">🧹 清除</button>
+              </div>
+            </div>
+            <canvas id="scratchCanvas"></canvas>
+            <p class="canvas-tip">
+              提示：可以用手指、Apple Pencil 或滑鼠喺格仔紙上寫直式計數！
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 4. 自由數學遊樂場 -->
+      <section id="view-playground" class="hidden">
+        <div class="map-hero">
+          <h2>🧮 自由數學遊樂場</h2>
+          <p>動手切薄餅學分數、撥動時鐘學 12/24 小時制，仲有格仔直式畫板任你計數！</p>
+        </div>
+
+        <div class="playground-grid">
+          <!-- 自由薄餅分數機 -->
+          <div class="playground-card">
+            <h3>🍕 自由薄餅分數機</h3>
+            <p class="pg-desc">揀一個分母（將薄餅平均分成幾多份），再直接撳薄餅角睇下分數點變！</p>
+            <div class="denom-pills" id="pgDenomPills">
+              <button class="pill-btn" data-den="2">2 份</button>
+              <button class="pill-btn" data-den="3">3 份</button>
+              <button class="pill-btn" data-den="4">4 份</button>
+              <button class="pill-btn" data-den="5">5 份</button>
+              <button class="pill-btn" data-den="6">6 份</button>
+              <button class="pill-btn active" data-den="8">8 份</button>
+              <button class="pill-btn" data-den="10">10 份</button>
+              <button class="pill-btn" data-den="12">12 份</button>
+            </div>
+            <div class="pg-pizza-stage">
+              <div id="pgPizzaSvg"></div>
+              <div class="pg-fraction-readout">
+                <div class="big-frac" id="pgFracText">0 / 8</div>
+                <div class="frac-caption" id="pgFracCaption">已選 0 份，共 8 份</div>
+                <div class="pg-mini-actions">
+                  <button class="btn-secondary" id="pgPizzaFillAll">🍕 全選</button>
+                  <button class="btn-secondary" id="pgPizzaClear">🔄 清空</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 互動 12/24 小時時鐘實驗器 -->
+          <div class="playground-card">
+            <h3>⏰ 互動 12/24 小時時鐘實驗器</h3>
+            <p class="pg-desc">撥動指針觀察 12 小時制（上午／下午）點樣轉換成 24 小時報時制！</p>
+            <div class="pg-clock-stage">
+              <div id="pgClockSvg"></div>
+              <div class="clock-readout-panel">
+                <div class="ampm-toggle">
+                  <button class="pill-btn active" id="pgAmBtn">☀️ 上午 (AM)</button>
+                  <button class="pill-btn" id="pgPmBtn">🌙 下午 (PM)</button>
+                </div>
+                <div class="digital-box">
+                  <div class="digital-row">
+                    <span class="digital-label">12 小時制</span>
+                    <span class="digital-val" id="pgTime12">上午 9:00</span>
+                  </div>
+                  <div class="digital-row">
+                    <span class="digital-label">24 小時制</span>
+                    <span class="digital-val highlight" id="pgTime24">09:00</span>
+                  </div>
+                </div>
+                <div class="clock-controls">
+                  <button class="clock-step-btn" data-delta="-60">-1 小時</button>
+                  <button class="clock-step-btn" data-delta="-15">-15 分</button>
+                  <button class="clock-step-btn" data-delta="-5">-5 分</button>
+                  <button class="clock-step-btn" data-delta="5">+5 分</button>
+                  <button class="clock-step-btn" data-delta="15">+15 分</button>
+                  <button class="clock-step-btn" data-delta="60">+1 小時</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 格仔直式畫板 -->
+          <div class="playground-card pg-full-width">
+            <h3>✏️ 自由格仔直式畫板</h3>
+            <p class="pg-desc">喺格仔紙上對齊個位、十位、百位寫加減乘除直式，仲可以下載留念！</p>
+            <div class="paint-toolbar">
+              <button class="swatch active" data-pg-color="#1e3a8a" style="background:#1e3a8a" title="藍色"></button>
+              <button class="swatch" data-pg-color="#dc2626" style="background:#dc2626" title="紅色"></button>
+              <button class="swatch" data-pg-color="#16a34a" style="background:#16a34a" title="綠色"></button>
+              <button class="swatch" data-pg-color="#7c3aed" style="background:#7c3aed" title="紫色"></button>
+              <button class="swatch" data-pg-color="#0f172a" style="background:#0f172a" title="黑色"></button>
+              <button class="btn-secondary" id="pgEraserBtn">🧽 擦膠</button>
+              <button class="btn-secondary" id="pgClearCanvasBtn">🧹 清空畫板</button>
+              <button class="btn-primary" id="pgSaveCanvasBtn" style="padding:8px 16px;font-size:0.9rem;">💾 儲存直式圖</button>
+            </div>
+            <canvas id="playgroundCanvas"></canvas>
           </div>
         </div>
-        <canvas id="scratchCanvas"></canvas>
-        <p style="font-size:0.82rem;color:#64748b;margin-top:8px;">
-          提示：可以用手指、Apple Pencil 或滑鼠喺格仔紙上寫直式計數！
-        </p>
-      </aside>
+      </section>
+
+      <!-- 5. 我的徽章牆 -->
+      <section id="view-badges" class="hidden">
+        <div class="map-hero">
+          <h2>🏅 我的數學成就徽章牆</h2>
+          <p>完成 5 大數學探險島（每島答對 5 題或以上），收集全部 5 個專屬徽章成為「小三數學小博士」！</p>
+        </div>
+        <div class="badges-grid" id="badgesGrid"></div>
+      </section>
+
+      <!-- 6. 錯題重溫中心 (整合探險島 + 150 題庫錯題) -->
+      <section id="view-wrong" class="hidden">
+        <div class="arena-card" id="wrongHubCard"></div>
+      </section>
     </main>
   </div>
 
@@ -79,6 +207,6 @@
   <!-- A4 列印專用區 -->
   <div id="print-area"></div>
 
-  <script type="module" src="app.js"></script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
