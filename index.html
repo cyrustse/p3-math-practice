@@ -26,6 +26,7 @@
 
     <nav class="nav-bar" aria-label="主要功能">
       <button class="nav-btn active" data-view="map">🗺️ 數學探險地圖</button>
+      <button class="nav-btn" data-view="daily">📅 每日 30 題</button>
       <button class="nav-btn" data-view="bank">📝 150 題題庫與列印</button>
       <button class="nav-btn" data-view="playground">🧮 自由數學遊樂場</button>
       <button class="nav-btn" data-view="badges">🏅 我的徽章牆</button>
@@ -37,11 +38,18 @@
     <main class="main-container">
       <!-- 1. 數學探險地圖 (預設) -->
       <section id="view-map">
+        <div class="daily-banner" id="dailyMapBanner"></div>
         <div class="map-hero">
           <h2>🌟 選擇數學探險島開始冒險！</h2>
           <p>5 大主題島嶼結合「動手數學小遊戲」＋「圖示思考題」，每島答對 5 題以上即解鎖專屬徽章！</p>
         </div>
         <div class="stages-grid" id="stagesGrid"></div>
+      </section>
+
+      <!-- 1.5 每日 30 題挑戰（無限出題＋每日打卡） -->
+      <section id="view-daily" class="hidden">
+        <div class="daily-topbar" id="dailyTopBar"></div>
+        <div class="arena-card" id="dailyQuestionArea"></div>
       </section>
 
       <!-- 2. 闖關作答區 (探險島 & 島嶼錯題重溫) -->

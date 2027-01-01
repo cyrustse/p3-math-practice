@@ -1,6 +1,7 @@
 import { QUESTIONS, STRAND_META } from './questions.js';
 import { STAGES, CHALLENGES } from './stages-data.js';
 import { drawClock } from './svg-helpers.js';
+import { generateDaily30Math } from './math-generator.js';
 import {
   playSfx,
   setSfxEnabled,
@@ -14,8 +15,17 @@ const STORAGE = {
   badges: 'p3_math_badges',
   stageScores: 'p3_math_stage_scores',
   stageWrongIds: 'p3_math_stage_wrong_ids',
-  bankWrongIds: 'p3_math_bank_wrong_ids'
+  bankWrongIds: 'p3_math_bank_wrong_ids',
+  dailyDates: 'p3_math_daily_dates'
 };
+
+function getTodayDateStr() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
 
 const state = {
   view: 'map',
@@ -25,6 +35,7 @@ const state = {
   stageScores: JSON.parse(localStorage.getItem(STORAGE.stageScores) || '{}'),
   stageWrongIds: JSON.parse(localStorage.getItem(STORAGE.stageWrongIds) || '[]'),
   bankWrongIds: JSON.parse(localStorage.getItem(STORAGE.bankWrongIds) || '[]'),
+  dailyDates: JSON.parse(localStorage.getItem(STORAGE.dailyDates) || '[]'),
 
   // Adventure Island state
   activeStage: null, // stage object or null (stage wrong review)
@@ -50,7 +61,14 @@ const state = {
   bankIdx: 0,
   bankAnswered: false,
   bankSelectedChoice: null,
-  bankSessionResults: []
+  bankSessionResults: [],
+
+  // Daily 30-Question Challenge state
+  dailyList: [],
+  dailyIdx: 0,
+  dailyAnswered: false,
+  dailySelectedChoice: null,
+  dailySessionResults: []
 };
 
 const el = {
@@ -61,12 +79,16 @@ const el = {
   sfxToggleBtn: document.getElementById('sfxToggleBtn'),
 
   viewMap: document.getElementById('view-map'),
+  viewDaily: document.getElementById('view-daily'),
   viewPlay: document.getElementById('view-play'),
   viewBank: document.getElementById('view-bank'),
   viewPlayground: document.getElementById('view-playground'),
   viewBadges: document.getElementById('view-badges'),
   viewWrong: document.getElementById('view-wrong'),
 
+  dailyMapBanner: document.getElementById('dailyMapBanner'),
+  dailyTopBar: document.getElementById('dailyTopBar'),
+  dailyQuestionArea: document.getElementById('dailyQuestionArea'),
   stagesGrid: document.getElementById('stagesGrid'),
   arenaCard: document.getElementById('arenaCard'),
   badgesGrid: document.getElementById('badgesGrid'),
@@ -89,7 +111,20 @@ function saveState() {
   localStorage.setItem(STORAGE.stageScores, JSON.stringify(state.stageScores));
   localStorage.setItem(STORAGE.stageWrongIds, JSON.stringify(state.stageWrongIds));
   localStorage.setItem(STORAGE.bankWrongIds, JSON.stringify(state.bankWrongIds));
+  localStorage.setItem(STORAGE.dailyDates, JSON.stringify(state.dailyDates));
   renderHUD();
+}
+
+function isTodayCheckedIn() {
+  return state.dailyDates.includes(getTodayDateStr());
+}
+
+function recordTodayCheckIn() {
+  const today = getTodayDateStr();
+  if (!state.dailyDates.includes(today)) {
+    state.dailyDates.push(today);
+    saveState();
+  }
 }
 
 function renderHUD() {
@@ -106,6 +141,7 @@ function switchView(view) {
   });
 
   el.viewMap.classList.toggle('hidden', view !== 'map');
+  el.viewDaily.classList.toggle('hidden', view !== 'daily');
   el.viewPlay.classList.toggle('hidden', view !== 'play');
   el.viewBank.classList.toggle('hidden', view !== 'bank');
   el.viewPlayground.classList.toggle('hidden', view !== 'playground');
@@ -113,6 +149,14 @@ function switchView(view) {
   el.viewWrong.classList.toggle('hidden', view !== 'wrong');
 
   if (view === 'map') renderMap();
+  if (view === 'daily') {
+    if (state.dailyList.length === 0) {
+      startDailyChallenge();
+    } else {
+      renderDailyTopBar();
+      renderDailyQuestion();
+    }
+  }
   if (view === 'badges') renderBadges();
   if (view === 'wrong') renderWrongHub();
   if (view === 'bank') {
@@ -128,7 +172,35 @@ function switchView(view) {
 }
 
 // ================= 1. 數學探險地圖 =================
+function renderDailyMapBanner() {
+  const checked = isTodayCheckedIn();
+  const totalDays = state.dailyDates.length;
+  el.dailyMapBanner.classList.toggle('checked', checked);
+  el.dailyMapBanner.innerHTML = `
+    <div class="daily-banner-info">
+      <h2>📅 每日 30 題挑戰（無限出題）</h2>
+      <p>每次自動生成 30 條涵蓋數、度量、圖形與數據處理嘅全新小三題目，完成即自動打卡！</p>
+      <div class="daily-status-row">
+        <span class="daily-pill ${checked ? 'done' : 'pending'}">
+          ${checked ? '✅ 今日已打卡' : '📅 今日未打卡'}
+        </span>
+        <span class="daily-pill streak">🔥 累積打卡 ${totalDays} 天</span>
+      </div>
+    </div>
+    <button class="daily-cta-btn" id="startDailyFromMapBtn">
+      ${checked ? '🔄 再挑戰全新 30 題 →' : '📅 開始今日 30 題挑戰 →'}
+    </button>
+  `;
+
+  document.getElementById('startDailyFromMapBtn').addEventListener('click', () => {
+    playSfx('click');
+    switchView('daily');
+  });
+}
+
 function renderMap() {
+  renderDailyMapBanner();
+
   el.stagesGrid.innerHTML = STAGES.map((st) => {
     const best = state.stageScores[st.id] || 0;
     const total = CHALLENGES.filter((c) => c.stageId === st.id).length;
@@ -255,6 +327,7 @@ function startStageWrongReview() {
 function showPlayArena() {
   state.view = 'play';
   el.viewMap.classList.add('hidden');
+  el.viewDaily.classList.add('hidden');
   el.viewBank.classList.add('hidden');
   el.viewPlayground.classList.add('hidden');
   el.viewBadges.classList.add('hidden');
@@ -822,6 +895,210 @@ function formatBankAnswerText(q) {
   return String(q.answer);
 }
 
+function buildStrandBreakdownHtml(results) {
+  return Object.values(STRAND_META)
+    .map((meta) => {
+      const items = results.filter((r) => r.strand === meta.id);
+      if (items.length === 0) return '';
+      const ok = items.filter((r) => r.correct).length;
+      return `
+        <div class="breakdown-item">
+          <div style="font-weight:800;color:${meta.color}">${meta.icon} ${meta.label}</div>
+          <div style="font-size:1.1rem;font-weight:700;margin-top:4px">${ok} / ${items.length} 題答對</div>
+        </div>
+      `;
+    })
+    .join('');
+}
+
+// 共用互動題目渲染引擎（150 題題庫 + 每日 30 題挑戰共用）
+function renderInteractiveQuestion({
+  container,
+  prefix,
+  q,
+  idx,
+  total,
+  isAnswered,
+  getSelectedChoice,
+  setSelectedChoice,
+  onSubmitResult,
+  onNext,
+  finishLabel = '查看成績單 🏆'
+}) {
+  const meta = STRAND_META[q.strand];
+  const pct = Math.round(((idx + (isAnswered() ? 1 : 0)) / total) * 100);
+
+  let inputHtml = '';
+  if (q.type === 'choice') {
+    const letters = ['A', 'B', 'C', 'D'];
+    inputHtml = `
+      <div class="options-grid" id="${prefix}OptionsGrid">
+        ${q.options
+          .map(
+            (opt, i) => `
+          <button class="option-btn" data-val="${opt}">
+            <span class="opt-letter">${letters[i]}</span>
+            <span>${opt}</span>
+          </button>
+        `
+          )
+          .join('')}
+      </div>
+    `;
+  } else if (q.type === 'number') {
+    inputHtml = `
+      <div class="input-row">
+        <input type="number" inputmode="numeric" id="${prefix}NumInput" class="num-input" placeholder="輸入答案" />
+        ${q.unit ? `<span class="unit-text">${q.unit}</span>` : ''}
+      </div>
+    `;
+  } else if (q.type === 'fraction') {
+    inputHtml = `
+      <div class="input-row">
+        <div class="fraction-input-wrap">
+          <input type="number" inputmode="numeric" id="${prefix}FracNum" class="frac-box" placeholder="分子" />
+          <div class="fraction-bar"></div>
+          <input type="number" inputmode="numeric" id="${prefix}FracDen" class="frac-box" placeholder="分母" />
+        </div>
+      </div>
+    `;
+  } else if (q.type === 'div_rem') {
+    inputHtml = `
+      <div class="input-row">
+        <span class="unit-text">商：</span>
+        <input type="number" inputmode="numeric" id="${prefix}DivQ" class="num-input" style="width:110px" placeholder="商" />
+        <span class="unit-text">…… 餘：</span>
+        <input type="number" inputmode="numeric" id="${prefix}DivR" class="num-input" style="width:110px" placeholder="餘數" />
+      </div>
+    `;
+  }
+
+  container.innerHTML = `
+    <div class="q-top-bar">
+      <div class="topic-badges">
+        <span class="strand-badge" style="background:${meta.bg};color:${meta.color}">${meta.icon} ${q.strandLabel}</span>
+        <span class="unit-badge">${q.topic}</span>
+      </div>
+      <div class="q-counter">第 ${idx + 1} / ${total} 題</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" style="width:${pct}%"></div>
+    </div>
+
+    <div class="q-header-row">
+      <div class="q-prompt">${q.prompt}</div>
+      <button class="tts-btn" id="${prefix}TtsBtn" title="廣東話讀題">🔊 讀題</button>
+    </div>
+
+    ${q.svg ? `<div class="svg-box">${q.svg()}</div>` : ''}
+
+    ${inputHtml}
+
+    <div class="action-row" style="justify-content:flex-start;">
+      <button class="btn-primary" id="${prefix}SubmitBtn">提交答案 ✓</button>
+      <button class="btn-secondary hidden" id="${prefix}NextBtn">
+        ${idx + 1 < total ? '下一題 →' : finishLabel}
+      </button>
+    </div>
+
+    <div id="${prefix}FeedbackBox" class="feedback-box hidden"></div>
+  `;
+
+  const handleSubmit = () => {
+    if (isAnswered()) return;
+    let isCorrect = false;
+
+    if (q.type === 'choice') {
+      const sel = getSelectedChoice();
+      if (!sel) return alert('請先揀一個答案呀！');
+      isCorrect = sel === q.answer;
+      container.querySelectorAll('.option-btn').forEach((btn) => {
+        btn.disabled = true;
+        if (btn.dataset.val === q.answer) btn.classList.add('correct');
+        else if (btn.dataset.val === sel && !isCorrect) btn.classList.add('wrong');
+      });
+    } else if (q.type === 'number') {
+      const inp = document.getElementById(`${prefix}NumInput`);
+      const val = inp.value.trim();
+      if (val === '') return alert('請輸入數字答案！');
+      isCorrect = Number(val) === q.answer;
+      inp.disabled = true;
+    } else if (q.type === 'fraction') {
+      const nEl = document.getElementById(`${prefix}FracNum`);
+      const dEl = document.getElementById(`${prefix}FracDen`);
+      const n = nEl.value.trim();
+      const d = dEl.value.trim();
+      if (n === '' || d === '') return alert('請填寫分子同分母！');
+      isCorrect = Number(n) === q.answer.n && Number(d) === q.answer.d;
+      nEl.disabled = true;
+      dEl.disabled = true;
+    } else if (q.type === 'div_rem') {
+      const qEl = document.getElementById(`${prefix}DivQ`);
+      const rEl = document.getElementById(`${prefix}DivR`);
+      const qv = qEl.value.trim();
+      const rv = rEl.value.trim();
+      if (qv === '' || rv === '') return alert('請填寫商同餘數！');
+      isCorrect = Number(qv) === q.answer.q && Number(rv) === q.answer.r;
+      qEl.disabled = true;
+      rEl.disabled = true;
+    }
+
+    onSubmitResult(isCorrect);
+
+    if (isCorrect) {
+      state.stars += 1;
+      state.streak += 1;
+      playSfx('correct');
+    } else {
+      state.streak = 0;
+      playSfx('wrong');
+    }
+    saveState();
+
+    const fb = document.getElementById(`${prefix}FeedbackBox`);
+    fb.classList.remove('hidden', 'ok', 'no');
+    fb.classList.add(isCorrect ? 'ok' : 'no');
+    const praise =
+      state.streak >= 3
+        ? `🌟 好犀利！連對 ${state.streak} 題，加 1 粒星！`
+        : '🎉 答啱喇！做得好好，加 1 粒星！';
+
+    fb.innerHTML = `
+      <div class="feedback-title">${isCorrect ? praise : `💡 差少少呀！正確答案係：${formatBankAnswerText(q)}`}</div>
+      <div><strong>解題步驟：</strong></div>
+      <ol class="steps-list">
+        ${q.steps.map((s) => `<li>${s}</li>`).join('')}
+      </ol>
+    `;
+
+    document.getElementById(`${prefix}SubmitBtn`).classList.add('hidden');
+    document.getElementById(`${prefix}NextBtn`).classList.remove('hidden');
+  };
+
+  document.getElementById(`${prefix}TtsBtn`).addEventListener('click', () => speakCantonese(q.prompt));
+
+  if (q.type === 'choice') {
+    container.querySelectorAll('.option-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (isAnswered()) return;
+        playSfx('click');
+        setSelectedChoice(btn.dataset.val);
+        container.querySelectorAll('.option-btn').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      });
+    });
+  } else {
+    container.querySelectorAll('input').forEach((inp) => {
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !isAnswered()) handleSubmit();
+      });
+    });
+  }
+
+  document.getElementById(`${prefix}SubmitBtn`).addEventListener('click', handleSubmit);
+  document.getElementById(`${prefix}NextBtn`).addEventListener('click', onNext);
+}
+
 function renderBankQuestion() {
   if (state.bankList.length === 0) {
     el.questionArea.innerHTML = `
@@ -842,184 +1119,36 @@ function renderBankQuestion() {
   }
 
   const q = state.bankList[state.bankIdx];
-  const meta = STRAND_META[q.strand];
-  const total = state.bankList.length;
-  const pct = Math.round(((state.bankIdx + (state.bankAnswered ? 1 : 0)) / total) * 100);
-
-  let inputHtml = '';
-  if (q.type === 'choice') {
-    const letters = ['A', 'B', 'C', 'D'];
-    inputHtml = `
-      <div class="options-grid" id="bankOptionsGrid">
-        ${q.options
-          .map(
-            (opt, idx) => `
-          <button class="option-btn" data-val="${opt}">
-            <span class="opt-letter">${letters[idx]}</span>
-            <span>${opt}</span>
-          </button>
-        `
-          )
-          .join('')}
-      </div>
-    `;
-  } else if (q.type === 'number') {
-    inputHtml = `
-      <div class="input-row">
-        <input type="number" inputmode="numeric" id="numInput" class="num-input" placeholder="輸入答案" />
-        ${q.unit ? `<span class="unit-text">${q.unit}</span>` : ''}
-      </div>
-    `;
-  } else if (q.type === 'fraction') {
-    inputHtml = `
-      <div class="input-row">
-        <div class="fraction-input-wrap">
-          <input type="number" inputmode="numeric" id="fracNum" class="frac-box" placeholder="分子" />
-          <div class="fraction-bar"></div>
-          <input type="number" inputmode="numeric" id="fracDen" class="frac-box" placeholder="分母" />
-        </div>
-      </div>
-    `;
-  } else if (q.type === 'div_rem') {
-    inputHtml = `
-      <div class="input-row">
-        <span class="unit-text">商：</span>
-        <input type="number" inputmode="numeric" id="divQ" class="num-input" style="width:110px" placeholder="商" />
-        <span class="unit-text">…… 餘：</span>
-        <input type="number" inputmode="numeric" id="divR" class="num-input" style="width:110px" placeholder="餘數" />
-      </div>
-    `;
-  }
-
-  el.questionArea.innerHTML = `
-    <div class="q-top-bar">
-      <div class="topic-badges">
-        <span class="strand-badge" style="background:${meta.bg};color:${meta.color}">${meta.icon} ${q.strandLabel}</span>
-        <span class="unit-badge">${q.topic}</span>
-      </div>
-      <div class="q-counter">第 ${state.bankIdx + 1} / ${total} 題</div>
-    </div>
-    <div class="progress-track">
-      <div class="progress-fill" style="width:${pct}%"></div>
-    </div>
-
-    <div class="q-header-row">
-      <div class="q-prompt">${q.prompt}</div>
-      <button class="tts-btn" id="bankTtsBtn" title="廣東話讀題">🔊 讀題</button>
-    </div>
-
-    ${q.svg ? `<div class="svg-box">${q.svg()}</div>` : ''}
-
-    ${inputHtml}
-
-    <div class="action-row" style="justify-content:flex-start;">
-      <button class="btn-primary" id="bankSubmitBtn">提交答案 ✓</button>
-      <button class="btn-secondary hidden" id="bankNextBtn">
-        ${state.bankIdx + 1 < total ? '下一題 →' : '查看成績單 🏆'}
-      </button>
-    </div>
-
-    <div id="bankFeedbackBox" class="feedback-box hidden"></div>
-  `;
-
-  document.getElementById('bankTtsBtn').addEventListener('click', () => speakCantonese(q.prompt));
-
-  if (q.type === 'choice') {
-    el.questionArea.querySelectorAll('.option-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (state.bankAnswered) return;
-        playSfx('click');
-        state.bankSelectedChoice = btn.dataset.val;
-        el.questionArea.querySelectorAll('.option-btn').forEach((b) => b.classList.remove('selected'));
-        btn.classList.add('selected');
-      });
-    });
-  } else {
-    el.questionArea.querySelectorAll('input').forEach((inp) => {
-      inp.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !state.bankAnswered) handleBankSubmit();
-      });
-    });
-  }
-
-  document.getElementById('bankSubmitBtn').addEventListener('click', handleBankSubmit);
-  document.getElementById('bankNextBtn').addEventListener('click', () => {
-    state.bankIdx += 1;
-    state.bankAnswered = false;
-    state.bankSelectedChoice = null;
-    renderBankQuestion();
+  renderInteractiveQuestion({
+    container: el.questionArea,
+    prefix: 'bank',
+    q,
+    idx: state.bankIdx,
+    total: state.bankList.length,
+    isAnswered: () => state.bankAnswered,
+    getSelectedChoice: () => state.bankSelectedChoice,
+    setSelectedChoice: (v) => {
+      state.bankSelectedChoice = v;
+    },
+    onSubmitResult: (isCorrect) => {
+      state.bankAnswered = true;
+      state.bankSessionResults.push({ id: q.id, strand: q.strand, correct: isCorrect });
+      if (isCorrect) {
+        if (state.bankMode === 'bank_wrong') {
+          state.bankWrongIds = state.bankWrongIds.filter((id) => id !== q.id);
+        }
+      } else {
+        if (!state.bankWrongIds.includes(q.id)) state.bankWrongIds.push(q.id);
+      }
+    },
+    onNext: () => {
+      state.bankIdx += 1;
+      state.bankAnswered = false;
+      state.bankSelectedChoice = null;
+      renderBankQuestion();
+    },
+    finishLabel: '查看成績單 🏆'
   });
-}
-
-function handleBankSubmit() {
-  if (state.bankAnswered) return;
-  const q = state.bankList[state.bankIdx];
-  let isCorrect = false;
-
-  if (q.type === 'choice') {
-    if (!state.bankSelectedChoice) return alert('請先揀一個答案呀！');
-    isCorrect = state.bankSelectedChoice === q.answer;
-    el.questionArea.querySelectorAll('.option-btn').forEach((btn) => {
-      btn.disabled = true;
-      if (btn.dataset.val === q.answer) btn.classList.add('correct');
-      else if (btn.dataset.val === state.bankSelectedChoice && !isCorrect) btn.classList.add('wrong');
-    });
-  } else if (q.type === 'number') {
-    const val = document.getElementById('numInput').value.trim();
-    if (val === '') return alert('請輸入數字答案！');
-    isCorrect = Number(val) === q.answer;
-    document.getElementById('numInput').disabled = true;
-  } else if (q.type === 'fraction') {
-    const n = document.getElementById('fracNum').value.trim();
-    const d = document.getElementById('fracDen').value.trim();
-    if (n === '' || d === '') return alert('請填寫分子同分母！');
-    isCorrect = Number(n) === q.answer.n && Number(d) === q.answer.d;
-    document.getElementById('fracNum').disabled = true;
-    document.getElementById('fracDen').disabled = true;
-  } else if (q.type === 'div_rem') {
-    const qv = document.getElementById('divQ').value.trim();
-    const rv = document.getElementById('divR').value.trim();
-    if (qv === '' || rv === '') return alert('請填寫商同餘數！');
-    isCorrect = Number(qv) === q.answer.q && Number(rv) === q.answer.r;
-    document.getElementById('divQ').disabled = true;
-    document.getElementById('divR').disabled = true;
-  }
-
-  state.bankAnswered = true;
-  state.bankSessionResults.push({ id: q.id, strand: q.strand, correct: isCorrect });
-
-  if (isCorrect) {
-    state.stars += 1;
-    state.streak += 1;
-    if (state.bankMode === 'bank_wrong') {
-      state.bankWrongIds = state.bankWrongIds.filter((id) => id !== q.id);
-    }
-    playSfx('correct');
-  } else {
-    state.streak = 0;
-    if (!state.bankWrongIds.includes(q.id)) state.bankWrongIds.push(q.id);
-    playSfx('wrong');
-  }
-  saveState();
-
-  const fb = document.getElementById('bankFeedbackBox');
-  fb.classList.remove('hidden', 'ok', 'no');
-  fb.classList.add(isCorrect ? 'ok' : 'no');
-  const praise =
-    state.streak >= 3
-      ? `🌟 好犀利！連對 ${state.streak} 題，加 1 粒星！`
-      : '🎉 答啱喇！做得好好，加 1 粒星！';
-
-  fb.innerHTML = `
-    <div class="feedback-title">${isCorrect ? praise : `💡 差少少呀！正確答案係：${formatBankAnswerText(q)}`}</div>
-    <div><strong>解題步驟：</strong></div>
-    <ol class="steps-list">
-      ${q.steps.map((s) => `<li>${s}</li>`).join('')}
-    </ol>
-  `;
-
-  document.getElementById('bankSubmitBtn').classList.add('hidden');
-  document.getElementById('bankNextBtn').classList.remove('hidden');
 }
 
 function renderBankSummary() {
@@ -1032,27 +1161,13 @@ function renderBankSummary() {
   if (pct >= 90) msg = '太出色喇！小三數學難唔到你！🏆';
   else if (pct >= 75) msg = '表現好好！睇返答錯嘅題目就更完美！🌟';
 
-  const breakdownHtml = Object.values(STRAND_META)
-    .map((meta) => {
-      const items = state.bankSessionResults.filter((r) => r.strand === meta.id);
-      if (items.length === 0) return '';
-      const ok = items.filter((r) => r.correct).length;
-      return `
-        <div class="breakdown-item">
-          <div style="font-weight:800;color:${meta.color}">${meta.icon} ${meta.label}</div>
-          <div style="font-size:1.1rem;font-weight:700;margin-top:4px">${ok} / ${items.length} 題答對</div>
-        </div>
-      `;
-    })
-    .join('');
-
   el.questionArea.innerHTML = `
     <div class="summary-card">
       <div style="font-size:3rem">${pct >= 80 ? '🏆' : '🌟'}</div>
       <h2>練習完成！</h2>
       <div class="summary-score">${correctCount} / ${total}</div>
       <p style="font-weight:700;color:#475569;margin-bottom:14px">${msg}</p>
-      <div class="strand-breakdown">${breakdownHtml}</div>
+      <div class="strand-breakdown">${buildStrandBreakdownHtml(state.bankSessionResults)}</div>
       <div class="action-row">
         <button class="btn-primary" id="bankRetryBtn">🔄 再做一次</button>
         ${state.bankWrongIds.length > 0 ? `<button class="btn-secondary" id="bankGoWrongBtn">📕 去錯題重溫 (${state.bankWrongIds.length})</button>` : ''}
@@ -1068,6 +1183,113 @@ function renderBankSummary() {
   if (goWrongBtn) {
     goWrongBtn.addEventListener('click', () => switchBankMode('bank_wrong'));
   }
+}
+
+// ================= 5.5 每日 30 題挑戰（無限出題＋每日打卡） =================
+function renderDailyTopBar() {
+  const checked = isTodayCheckedIn();
+  const totalDays = state.dailyDates.length;
+  el.dailyTopBar.innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <strong style="color:#1d4ed8;font-size:1.05rem;">📅 每日 30 題挑戰</strong>
+      <span class="daily-pill ${checked ? 'done' : 'pending'}">
+        ${checked ? '✅ 今日已打卡' : '📅 今日未打卡'}
+      </span>
+      <span class="daily-pill streak">🔥 累積打卡 ${totalDays} 天</span>
+    </div>
+    <button class="btn-secondary" id="dailyRegenBtn" style="padding:7px 14px;font-size:0.86rem;">
+      🔄 重新抽 30 題
+    </button>
+  `;
+
+  document.getElementById('dailyRegenBtn').addEventListener('click', () => {
+    playSfx('click');
+    startDailyChallenge();
+  });
+}
+
+function startDailyChallenge() {
+  state.dailyList = generateDaily30Math();
+  state.dailyIdx = 0;
+  state.dailyAnswered = false;
+  state.dailySelectedChoice = null;
+  state.dailySessionResults = [];
+  renderDailyTopBar();
+  renderDailyQuestion();
+}
+
+function renderDailyQuestion() {
+  if (state.dailyIdx >= state.dailyList.length) {
+    renderDailySummary();
+    return;
+  }
+
+  const q = state.dailyList[state.dailyIdx];
+  renderInteractiveQuestion({
+    container: el.dailyQuestionArea,
+    prefix: 'daily',
+    q,
+    idx: state.dailyIdx,
+    total: state.dailyList.length,
+    isAnswered: () => state.dailyAnswered,
+    getSelectedChoice: () => state.dailySelectedChoice,
+    setSelectedChoice: (v) => {
+      state.dailySelectedChoice = v;
+    },
+    onSubmitResult: (isCorrect) => {
+      state.dailyAnswered = true;
+      state.dailySessionResults.push({ id: q.id, strand: q.strand, correct: isCorrect });
+    },
+    onNext: () => {
+      state.dailyIdx += 1;
+      state.dailyAnswered = false;
+      state.dailySelectedChoice = null;
+      renderDailyQuestion();
+    },
+    finishLabel: '完成每日 30 題並打卡 🎉'
+  });
+}
+
+function renderDailySummary() {
+  recordTodayCheckIn();
+  renderDailyTopBar();
+  playSfx('win');
+
+  const total = state.dailySessionResults.length;
+  const correctCount = state.dailySessionResults.filter((r) => r.correct).length;
+  const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+  const today = getTodayDateStr();
+  const totalDays = state.dailyDates.length;
+
+  let msg = '堅持每日練習，數學基礎會越嚟越穩固！💪';
+  if (pct >= 90) msg = '超勁呀！今日 30 題幾乎滿分，小三數學大師！🏆';
+  else if (pct >= 75) msg = '表現非常出色！繼續保持每日打卡好習慣！🌟';
+
+  el.dailyQuestionArea.innerHTML = `
+    <div class="summary-card">
+      <div style="font-size:3.4rem">${pct >= 80 ? '🏆' : '🎉'}</div>
+      <h2>每日 30 題挑戰完成！</h2>
+      <div class="summary-score">${correctCount} / ${total}</div>
+      <div class="daily-checkin-banner">
+        ✅ 今日（${today}）打卡成功！🔥 累積打卡 ${totalDays} 天
+      </div>
+      <p style="font-weight:700;color:#475569;margin-bottom:16px">${msg}</p>
+      <div class="strand-breakdown">${buildStrandBreakdownHtml(state.dailySessionResults)}</div>
+      <div class="action-row">
+        <button class="btn-primary" id="dailyReplayNewBtn">🔄 再抽全新 30 題（無限出題）</button>
+        <button class="btn-secondary" id="dailyBackMapBtn">🗺️ 返回探險地圖</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('dailyReplayNewBtn').addEventListener('click', () => {
+    playSfx('click');
+    startDailyChallenge();
+  });
+  document.getElementById('dailyBackMapBtn').addEventListener('click', () => {
+    playSfx('click');
+    switchView('map');
+  });
 }
 
 // ================= A4 列印試卷 =================
