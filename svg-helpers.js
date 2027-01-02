@@ -1,4 +1,5 @@
-// SVG 視覺圖表繪製工具（專為香港小三數學課程設計）
+// SVG visual diagram helpers for HK Primary 3 Mathematics (Bilingual ZH / EN)
+import { getLang } from './i18n.js';
 
 export function drawClock(hours, minutes) {
   const cx = 100, cy = 100, r = 82;
@@ -43,11 +44,12 @@ export function drawClock(hours, minutes) {
   `;
 }
 
-export function drawBeaker(maxMl, currentMl, stepMl = 100) {
+export function drawBeaker(maxMl, currentMl, stepMl = 100, lang = getLang()) {
   const topY = 25, bottomY = 175, height = bottomY - topY;
   const fillRatio = Math.min(1, Math.max(0, currentMl / maxMl));
   const fillH = height * fillRatio;
   const fillY = bottomY - fillH;
+  const unitLabel = lang === 'en' ? 'mL' : 'mL (毫升)';
 
   let ticks = '';
   for (let v = stepMl; v <= maxMl; v += stepMl) {
@@ -61,7 +63,7 @@ export function drawBeaker(maxMl, currentMl, stepMl = 100) {
 
   return `
     <svg viewBox="0 0 210 200" class="math-svg" style="max-width:210px">
-      <text x="56" y="18" text-anchor="end" font-size="11" font-weight="700" fill="#0284c7">mL (毫升)</text>
+      <text x="56" y="18" text-anchor="end" font-size="11" font-weight="700" fill="#0284c7">${unitLabel}</text>
       <rect x="65" y="${fillY}" width="95" height="${fillH}" fill="#bae6fd" opacity="0.85"/>
       <path d="M 65 ${fillY} Q 112 ${fillY - 4} 160 ${fillY}" fill="none" stroke="#0284c7" stroke-width="2"/>
       <path d="M 60 22 L 65 25 L 65 175 Q 65 182 72 182 L 153 182 Q 160 182 160 175 L 160 25 L 166 22"
@@ -89,15 +91,12 @@ export function drawRulerPencil(lengthMm) {
   const endX = startX + lengthMm * scale;
   return `
     <svg viewBox="0 0 320 135" class="math-svg" style="max-width:340px">
-      <!-- 鉛筆 -->
       <rect x="${startX}" y="35" width="${lengthMm * scale - 16}" height="20" rx="2" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
       <polygon points="${endX - 16},35 ${endX},45 ${endX - 16},55" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
       <polygon points="${endX - 5},41.8 ${endX},45 ${endX - 5},48.2" fill="#1e293b"/>
       <rect x="${startX - 10}" y="35" width="10" height="20" rx="2" fill="#f472b6" stroke="#be185d" stroke-width="1.5"/>
-      <!-- 虛線對齊 -->
       <line x1="${startX}" y1="58" x2="${startX}" y2="79" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3,2"/>
       <line x1="${endX}" y1="48" x2="${endX}" y2="79" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3,2"/>
-      <!-- 直尺 -->
       <rect x="12" y="80" width="290" height="44" rx="4" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
       ${ticks}
       <text x="292" y="116" font-size="11" font-weight="700" fill="#854d0e">cm</text>
@@ -159,7 +158,6 @@ export function drawShape(shape) {
     return `
       <svg viewBox="0 0 220 130" class="math-svg" style="max-width:220px">
         <polygon points="65,25 155,25 190,105 30,105" fill="#fde68a" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>
-        <!-- 平行線箭咀標記 -->
         <polyline points="105,20 113,25 105,30" fill="none" stroke="#dc2626" stroke-width="2"/>
         <polyline points="105,100 113,105 105,110" fill="none" stroke="#dc2626" stroke-width="2"/>
       </svg>
@@ -169,7 +167,6 @@ export function drawShape(shape) {
     return `
       <svg viewBox="0 0 180 150" class="math-svg" style="max-width:180px">
         <polygon points="90,20 30,130 150,130" fill="#bbf7d0" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
-        <!-- 等長邊標記 -->
         <line x1="54" y1="72" x2="66" y2="78" stroke="#dc2626" stroke-width="2.5"/>
         <line x1="126" y1="72" x2="114" y2="78" stroke="#dc2626" stroke-width="2.5"/>
       </svg>
@@ -185,55 +182,68 @@ export function drawShape(shape) {
   return '';
 }
 
-export function drawCompassMap() {
+export function drawCompassMap(lang = getLang()) {
+  const isEn = lang === 'en';
+  const dirN = isEn ? 'N' : '北';
+  const dirS = isEn ? 'S' : '南';
+  const dirW = isEn ? 'W' : '西';
+  const dirE = isEn ? 'E' : '東';
+  const lblSchool = isEn ? '🏫 School' : '🏫 學校';
+  const lblPark = isEn ? '🌳 Park' : '🌳 公園';
+  const lblLib = isEn ? '📚 Library' : '📚 圖書館';
+  const lblMtr = isEn ? '🚇 MTR' : '🚇 港鐵站';
+
   return `
     <svg viewBox="0 0 280 200" class="math-svg" style="max-width:280px">
-      <!-- 指南針 -->
       <g transform="translate(235,40)">
         <circle cx="0" cy="0" r="24" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
         <line x1="0" y1="-15" x2="0" y2="15" stroke="#334155" stroke-width="2"/>
         <line x1="-15" y1="0" x2="15" y2="0" stroke="#334155" stroke-width="2"/>
         <polygon points="0,-19 -4,-10 4,-10" fill="#ef4444"/>
-        <text x="0" y="-26" text-anchor="middle" font-size="11" font-weight="700" fill="#ef4444">北</text>
-        <text x="0" y="34" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">南</text>
-        <text x="-29" y="4" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">西</text>
-        <text x="29" y="4" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">東</text>
+        <text x="0" y="-26" text-anchor="middle" font-size="11" font-weight="700" fill="#ef4444">${dirN}</text>
+        <text x="0" y="34" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">${dirS}</text>
+        <text x="-29" y="4" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">${dirW}</text>
+        <text x="29" y="4" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">${dirE}</text>
       </g>
-      <!-- 道路十字線 -->
       <line x1="125" y1="25" x2="125" y2="175" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="5,4"/>
       <line x1="35" y1="100" x2="215" y2="100" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="5,4"/>
-      <!-- 學校（中心） -->
-      <rect x="95" y="82" width="60" height="36" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
-      <text x="125" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">🏫 學校</text>
-      <!-- 公園（西面） -->
-      <rect x="10" y="82" width="58" height="36" rx="8" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
-      <text x="39" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">🌳 公園</text>
-      <!-- 圖書館（北面） -->
-      <rect x="90" y="12" width="70" height="32" rx="8" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
-      <text x="125" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#0c4a6e">📚 圖書館</text>
-      <!-- 港鐵站（南面） -->
-      <rect x="90" y="154" width="70" height="32" rx="8" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
-      <text x="125" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#7f1d1d">🚇 港鐵站</text>
+      <rect x="88" y="82" width="74" height="36" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+      <text x="125" y="105" text-anchor="middle" font-size="${isEn ? 11.5 : 13}" font-weight="700" fill="#713f12">${lblSchool}</text>
+      <rect x="6" y="82" width="66" height="36" rx="8" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+      <text x="39" y="105" text-anchor="middle" font-size="${isEn ? 11.5 : 12}" font-weight="700" fill="#14532d">${lblPark}</text>
+      <rect x="84" y="12" width="82" height="32" rx="8" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+      <text x="125" y="33" text-anchor="middle" font-size="${isEn ? 11.5 : 12}" font-weight="700" fill="#0c4a6e">${lblLib}</text>
+      <rect x="88" y="154" width="74" height="32" rx="8" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+      <text x="125" y="175" text-anchor="middle" font-size="${isEn ? 11.5 : 12}" font-weight="700" fill="#7f1d1d">${lblMtr}</text>
     </svg>
   `;
 }
 
-export function drawBarChart() {
-  const data = [
-    { label: '士多啤梨', value: 12, color: '#fb7185' },
-    { label: '橙', value: 8, color: '#fb923c' },
-    { label: '蘋果', value: 14, color: '#4ade80' },
-    { label: '香蕉', value: 6, color: '#facc15' },
-    { label: '提子', value: 4, color: '#a78bfa' }
-  ];
+export function drawBarChart(lang = getLang()) {
+  const isEn = lang === 'en';
+  const data = isEn
+    ? [
+        { label: 'Strawberry', value: 12, color: '#fb7185' },
+        { label: 'Orange', value: 8, color: '#fb923c' },
+        { label: 'Apple', value: 14, color: '#4ade80' },
+        { label: 'Banana', value: 6, color: '#facc15' },
+        { label: 'Grape', value: 4, color: '#a78bfa' }
+      ]
+    : [
+        { label: '士多啤梨', value: 12, color: '#fb7185' },
+        { label: '橙', value: 8, color: '#fb923c' },
+        { label: '蘋果', value: 14, color: '#4ade80' },
+        { label: '香蕉', value: 6, color: '#facc15' },
+        { label: '提子', value: 4, color: '#a78bfa' }
+      ];
   const chartLeft = 45, chartBottom = 175, chartHeight = 135, maxVal = 16;
-  const barW = 32, gap = 18;
+  const barW = 32, gap = 20;
 
   let grid = '';
   for (let v = 0; v <= maxVal; v += 2) {
     const y = chartBottom - (v / maxVal) * chartHeight;
     grid += `
-      <line x1="${chartLeft}" y1="${y}" x2="315" y2="${y}" stroke="${v === 0 ? '#334155' : '#e2e8f0'}" stroke-width="${v === 0 ? 2 : 1}"/>
+      <line x1="${chartLeft}" y1="${y}" x2="322" y2="${y}" stroke="${v === 0 ? '#334155' : '#e2e8f0'}" stroke-width="${v === 0 ? 2 : 1}"/>
       <text x="${chartLeft - 8}" y="${y + 4}" text-anchor="end" font-size="10" font-weight="600" fill="#475569">${v}</text>
     `;
   }
@@ -245,14 +255,17 @@ export function drawBarChart() {
     const y = chartBottom - h;
     bars += `
       <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="${d.color}" stroke="#334155" stroke-width="1"/>
-      <text x="${x + barW / 2}" y="${chartBottom + 16}" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">${d.label}</text>
+      <text x="${x + barW / 2}" y="${chartBottom + 16}" text-anchor="middle" font-size="${isEn ? 9.5 : 11}" font-weight="700" fill="#1e293b">${d.label}</text>
     `;
   });
 
+  const title = isEn ? 'Favourite Fruits of Class 3A' : '3A 班同學最喜歡的水果';
+  const yLabel = isEn ? 'No. of Pupils' : '人數（人）';
+
   return `
-    <svg viewBox="0 0 330 205" class="math-svg" style="max-width:350px">
-      <text x="180" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">3A 班同學最喜歡的水果</text>
-      <text x="16" y="105" text-anchor="middle" font-size="10" font-weight="600" fill="#475569" transform="rotate(-90 16 105)">人數（人）</text>
+    <svg viewBox="0 0 335 205" class="math-svg" style="max-width:350px">
+      <text x="180" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">${title}</text>
+      <text x="15" y="105" text-anchor="middle" font-size="10" font-weight="600" fill="#475569" transform="rotate(-90 15 105)">${yLabel}</text>
       ${grid}
       <line x1="${chartLeft}" y1="35" x2="${chartLeft}" y2="${chartBottom}" stroke="#334155" stroke-width="2"/>
       ${bars}

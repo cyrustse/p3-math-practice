@@ -1,4 +1,4 @@
-// 香港教育局小三數學：5 大探險島 × 6 關 = 30 個互動＋圖示挑戰
+// HK EDB P3 Mathematics: 5 Adventure Islands × 6 Levels = 30 Interactive & Visual Challenges (Bilingual ZH / EN)
 import {
   drawBeaker,
   drawRulerPencil,
@@ -7,6 +7,7 @@ import {
   drawCompassMap,
   drawBarChart
 } from './svg-helpers.js';
+import { getLang } from './i18n.js';
 
 export const STAGES = [
   {
@@ -61,15 +62,71 @@ export const STAGES = [
   }
 ];
 
-function svgPlaceValue(digits, highlightIdx) {
-  const labels = ['萬位', '千位', '百位', '十位', '個位'];
+const STAGES_EN = [
+  {
+    id: 'stage1',
+    num: 1,
+    title: '5-Digit Code Island',
+    subtitle: 'Digit Dials · Place Value · Largest & Smallest',
+    icon: '🔢',
+    badgeName: '5-Digit Code Master Badge',
+    color: '#2563eb',
+    bg: 'linear-gradient(135deg, #dbeafe, #e0f2fe)'
+  },
+  {
+    id: 'stage2',
+    num: 2,
+    title: 'Multiply & Divide Quest',
+    subtitle: 'Remainders · Order of Operations · Expressions',
+    icon: '⚡',
+    badgeName: 'Multiplication & Division Hero Badge',
+    color: '#d97706',
+    bg: 'linear-gradient(135deg, #fef3c7, #ffedd5)'
+  },
+  {
+    id: 'stage3',
+    num: 3,
+    title: 'Fraction Pizzeria',
+    subtitle: 'Slice Pizzas · Adding & Subtracting Like Fractions',
+    icon: '🍕',
+    badgeName: 'Fraction Pizza Chef Badge',
+    color: '#ea580c',
+    bg: 'linear-gradient(135deg, #ffedd5, #fee2e2)'
+  },
+  {
+    id: 'stage4',
+    num: 4,
+    title: 'Measures & Time Lab',
+    subtitle: 'Interactive Clock · Ruler · Beaker · HK Money',
+    icon: '⏰',
+    badgeName: 'Measures & Time Explorer Badge',
+    color: '#059669',
+    bg: 'linear-gradient(135deg, #d1fae5, #cffafe)'
+  },
+  {
+    id: 'stage5',
+    num: 5,
+    title: 'Geometry & Data City',
+    subtitle: 'Angles & Shapes · Compass Map · Bar Charts',
+    icon: '📐',
+    badgeName: 'Geometry & Data Architect Badge',
+    color: '#7c3aed',
+    bg: 'linear-gradient(135deg, #ede9fe, #fce7f3)'
+  }
+];
+
+function svgPlaceValue(digits, highlightIdx, lang = 'zh') {
+  const isEn = lang === 'en';
+  const labels = isEn
+    ? ['10,000s', '1,000s', '100s', '10s', '1s']
+    : ['萬位', '千位', '百位', '十位', '個位'];
   const cols = digits
     .map((d, i) => {
       const x = 14 + i * 54;
       const isHi = i === highlightIdx;
       return `
         <rect x="${x}" y="14" width="48" height="24" rx="6" fill="${isHi ? '#2563eb' : '#e2e8f0'}"/>
-        <text x="${x + 24}" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="${isHi ? '#fff' : '#334155'}">${labels[i]}</text>
+        <text x="${x + 24}" y="30" text-anchor="middle" font-size="${isEn ? 10 : 12}" font-weight="800" fill="${isHi ? '#fff' : '#334155'}">${labels[i]}</text>
         <rect x="${x}" y="42" width="48" height="44" rx="8" fill="${isHi ? '#dbeafe' : '#ffffff'}" stroke="${isHi ? '#2563eb' : '#cbd5e1'}" stroke-width="${isHi ? 2.5 : 1.5}"/>
         <text x="${x + 24}" y="72" text-anchor="middle" font-size="24" font-weight="900" fill="${isHi ? '#1d4ed8' : '#0f172a'}">${d}</text>
       `;
@@ -94,17 +151,17 @@ function svgNumberCards(nums) {
   return `<svg viewBox="0 0 300 114" class="math-svg" style="max-width:320px">${cards}</svg>`;
 }
 
-function svgFormulaBanner(expr, subtitle = '', accent = '#2563eb', bg = '#eff6ff') {
+function svgFormulaBanner(expr, subtitle = '', accent = '#2563eb', bg = '#eff6ff', exprFontSize = 24) {
   return `
     <svg viewBox="0 0 300 96" class="math-svg" style="max-width:320px">
       <rect x="6" y="6" width="288" height="84" rx="14" fill="${bg}" stroke="${accent}" stroke-width="2.5"/>
-      <text x="150" y="50" text-anchor="middle" font-size="24" font-weight="900" fill="#0f172a">${expr}</text>
+      <text x="150" y="50" text-anchor="middle" font-size="${exprFontSize}" font-weight="900" fill="#0f172a">${expr}</text>
       ${subtitle ? `<text x="150" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="${accent}">${subtitle}</text>` : ''}
     </svg>
   `;
 }
 
-function svgFractionAdd(den, a, b) {
+function svgFractionAdd(den, a, b, lang = 'zh') {
   const w = 260;
   const segW = w / den;
   let rects = '';
@@ -115,15 +172,19 @@ function svgFractionAdd(den, a, b) {
     else if (i < a + b) fill = '#fb923c';
     rects += `<rect x="${x}" y="28" width="${segW}" height="38" fill="${fill}" stroke="#334155" stroke-width="1.8"/>`;
   }
+  const caption =
+    lang === 'en'
+      ? `Blue ${a}/${den} + Orange ${b}/${den}`
+      : `藍色 ${a}/${den} ＋ 橙色 ${b}/${den}`;
   return `
     <svg viewBox="0 0 300 96" class="math-svg" style="max-width:320px">
       ${rects}
-      <text x="150" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">藍色 ${a}/${den} ＋ 橙色 ${b}/${den}</text>
+      <text x="150" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">${caption}</text>
     </svg>
   `;
 }
 
-function svgFractionSub(den, eaten) {
+function svgFractionSub(den, eaten, lang = 'zh') {
   const w = 260;
   const segW = w / den;
   let rects = '';
@@ -135,31 +196,34 @@ function svgFractionSub(den, eaten) {
       rects += `<line x1="${x + 4}" y1="32" x2="${x + segW - 4}" y2="62" stroke="#dc2626" stroke-width="2"/>`;
     }
   }
+  const caption =
+    lang === 'en'
+      ? `Red: ${eaten}/${den} eaten · Green: left over`
+      : `紅色係食咗嘅 ${eaten}/${den}，綠色係剩低部分`;
   return `
     <svg viewBox="0 0 300 96" class="math-svg" style="max-width:320px">
       ${rects}
-      <text x="150" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">紅色係食咗嘅 ${eaten}/${den}，綠色係剩低部分</text>
+      <text x="150" y="84" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e293b">${caption}</text>
     </svg>
   `;
 }
 
-function svgHKMoney() {
+function svgHKMoney(lang = 'zh') {
+  const isEn = lang === 'en';
+  const noteSub = isEn ? 'HK$20 Note' : '貳拾圓';
+  const coin50 = isEn ? '50¢' : '5毫';
   return `
     <svg viewBox="0 0 320 115" class="math-svg" style="max-width:340px">
-      <!-- $20 紙幣 -->
       <rect x="12" y="20" width="128" height="68" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
       <rect x="20" y="28" width="112" height="52" rx="4" fill="none" stroke="#60a5fa" stroke-width="1.2" stroke-dasharray="4,2"/>
       <text x="76" y="54" text-anchor="middle" font-size="22" font-weight="900" fill="#1d4ed8">$20</text>
-      <text x="76" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">貳拾圓</text>
-      <!-- $5 硬幣 -->
+      <text x="76" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">${noteSub}</text>
       <circle cx="176" cy="54" r="24" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
       <text x="176" y="60" text-anchor="middle" font-size="16" font-weight="900" fill="#1e293b">$5</text>
-      <!-- $2 硬幣 -->
       <circle cx="232" cy="54" r="21" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5" stroke-dasharray="5,2"/>
       <text x="232" y="60" text-anchor="middle" font-size="15" font-weight="900" fill="#1e293b">$2</text>
-      <!-- 50¢ 硬幣 -->
       <circle cx="284" cy="54" r="18" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
-      <text x="284" y="59" text-anchor="middle" font-size="12" font-weight="900" fill="#854d0e">5毫</text>
+      <text x="284" y="59" text-anchor="middle" font-size="12" font-weight="900" fill="#854d0e">${coin50}</text>
     </svg>
   `;
 }
@@ -181,7 +245,7 @@ export const CHALLENGES = [
     stageId: 'stage1',
     type: 'choice',
     topic: '位值概念',
-    svg: () => svgPlaceValue([6, 3, 5, 0, 9], 1),
+    svg: () => svgPlaceValue([6, 3, 5, 0, 9], 1, 'zh'),
     prompt: '在五位數「63 509」中，數字「3」代表多少？',
     options: ['30', '300', '3000', '30 000'],
     answer: '3000',
@@ -352,7 +416,7 @@ export const CHALLENGES = [
     stageId: 'stage3',
     type: 'choice',
     topic: '同分母分數加法',
-    svg: () => svgFractionAdd(7, 2, 3),
+    svg: () => svgFractionAdd(7, 2, 3, 'zh'),
     prompt: '計算 2/7 + 3/7，答案是多少？',
     options: ['5/14', '5/7', '6/7', '1/7'],
     answer: '5/7',
@@ -373,7 +437,7 @@ export const CHALLENGES = [
     stageId: 'stage3',
     type: 'choice',
     topic: '同分母分數減法',
-    svg: () => svgFractionSub(8, 3),
+    svg: () => svgFractionSub(8, 3, 'zh'),
     prompt: '一個薄餅平均切成 8 份，吃了 3/8 個後，還剩下幾分之幾？',
     options: ['3/8', '4/8', '5/8', '6/8'],
     answer: '5/8',
@@ -421,7 +485,7 @@ export const CHALLENGES = [
     stageId: 'stage4',
     type: 'choice',
     topic: '容量量度（毫升）',
-    svg: () => drawBeaker(1000, 650, 100),
+    svg: () => drawBeaker(1000, 650, 100, 'zh'),
     prompt: '量杯內裝了多少毫升（mL）水？',
     options: ['600 mL', '650 mL', '700 mL', '750 mL'],
     answer: '650 mL',
@@ -444,7 +508,7 @@ export const CHALLENGES = [
     stageId: 'stage4',
     type: 'choice',
     topic: '香港貨幣計算',
-    svg: () => svgHKMoney(),
+    svg: () => svgHKMoney('zh'),
     prompt: '圖中的香港紙幣和硬幣合共有多少錢？',
     options: ['26 元 5 角', '27 元', '27 元 5 角', '28 元'],
     answer: '27 元 5 角',
@@ -476,7 +540,7 @@ export const CHALLENGES = [
     stageId: 'stage5',
     type: 'choice',
     topic: '四個主要方向',
-    svg: () => drawCompassMap(),
+    svg: () => drawCompassMap('zh'),
     prompt: '根據社區地圖，由「學校」出發前往「公園」，應該向哪個方向走？',
     options: ['東面', '南面', '西面', '北面'],
     answer: '西面',
@@ -505,7 +569,7 @@ export const CHALLENGES = [
     stageId: 'stage5',
     type: 'choice',
     topic: '棒形圖解讀',
-    svg: () => drawBarChart(),
+    svg: () => drawBarChart('zh'),
     prompt: '根據 3A 班同學最喜歡的水果棒形圖，喜歡「蘋果」的同學比喜歡「橙」的多多少人？',
     options: ['4 人', '6 人', '8 人', '22 人'],
     answer: '6 人',
@@ -541,3 +605,261 @@ export const CHALLENGES = [
     explanation: '只有一組對邊平行的四邊形叫做「梯形」！'
   }
 ];
+
+const CHALLENGES_EN_MAP = {
+  m1: {
+    topic: 'Digit Lock · 5-Digit Numbers',
+    prompt: '🔢 Lock Challenge 1: Tap "+ / −" on the place-value dials to build "forty thousand eight hundred and five"!',
+    explanation: '"Forty thousand eight hundred and five" has 4 ten-thousands, 0 thousands, 8 hundreds, 0 tens, and 5 units — written as 40 805!'
+  },
+  m2: {
+    topic: 'Place Value',
+    svg: () => svgPlaceValue([6, 3, 5, 0, 9], 1, 'en'),
+    prompt: 'In the 5-digit number "63 509", what is the value of the digit "3"?',
+    options: ['30', '300', '3000', '30 000'],
+    answer: '3000',
+    explanation: 'Counting from right to left: 9 is in the units place, 0 in tens, 5 in hundreds, and 3 in the thousands place, so "3" stands for 3000!'
+  },
+  m3: {
+    topic: 'Digit Lock · Smallest 5-Digit Number',
+    prompt: '🔢 Lock Challenge 2: Use the five number cards 0, 1, 2, 5, 8 to build the SMALLEST 5-digit number! (Hint: 0 cannot be in the ten-thousands place.)',
+    explanation: '0 cannot be the first digit, so put the smallest non-zero digit (1) in the ten-thousands place, then 0, 2, 5, 8 in ascending order: 10 258!'
+  },
+  m4: {
+    topic: 'Comparing 5-Digit Numbers',
+    prompt: 'Among the four number cards below, which 5-digit number is the LARGEST?',
+    options: ['54 098', '54 809', '54 089', '54 908'],
+    answer: '54 908',
+    explanation: 'All four numbers start with 54 in the ten-thousands and thousands places. Comparing the hundreds digits: 9 > 8 > 0, so 54 908 is the largest!'
+  },
+  m5: {
+    topic: 'Digit Lock · Largest 5-Digit Number',
+    prompt: '🔢 Lock Challenge 3: Use the five number cards 0, 2, 4, 6, 9 to build the LARGEST 5-digit number!',
+    explanation: 'To form the largest 5-digit number, arrange the digits from largest to smallest: 9 → 6 → 4 → 2 → 0, giving 96 420!'
+  },
+  m6: {
+    topic: 'Composing Numbers',
+    svg: () => svgFormulaBanner('7 × 10,000 + 4 × 100 + 2 × 1', 'Use 0 for empty thousands & tens!', '#2563eb', '#eff6ff', 17),
+    prompt: 'Which 5-digit number is made up of 7 ten-thousands, 4 hundreds, and 2 units?',
+    options: ['74 002', '70 402', '70 420', '74 200'],
+    answer: '70 402',
+    explanation: '70 000 + 400 + 2 = 70 402. Remember to put 0 as a placeholder in the thousands and tens places!'
+  },
+  m7: {
+    topic: 'Sorting · Exact Division vs Remainder',
+    prompt: '⚡ Division Station: Sort the 4 division expressions into "✅ Exact (Remainder = 0)" and "📦 With Remainder"!',
+    bins: [
+      { id: 'exact', label: '✅ Exact (Rem = 0)' },
+      { id: 'rem', label: '📦 With Remainder' }
+    ],
+    items: [
+      { id: 'd1', emoji: '➗', label: '24 ÷ 6', bin: 'exact' },
+      { id: 'd2', emoji: '➗', label: '25 ÷ 4', bin: 'rem' },
+      { id: 'd3', emoji: '➗', label: '35 ÷ 5', bin: 'exact' },
+      { id: 'd4', emoji: '➗', label: '19 ÷ 3', bin: 'rem' }
+    ],
+    explanation: '24 ÷ 6 = 4 and 35 ÷ 5 = 7 have no remainder; 25 ÷ 4 = 6 ... 1 and 19 ÷ 3 = 6 ... 1 both have a remainder!'
+  },
+  m8: {
+    topic: '2-Digit × 1-Digit Multiplication',
+    svg: () => svgFormulaBanner('24 × 3 = ?', '3 boxes of colour pencils, 24 each', '#d97706', '#fffbeb'),
+    prompt: 'Each box has 24 colour pencils. A teacher buys 3 boxes. How many colour pencils are there altogether?',
+    options: ['62 pencils', '68 pencils', '72 pencils', '82 pencils'],
+    answer: '72 pencils',
+    explanation: 'Multiply the units first: 4 × 3 = 12 (write 2, carry 1). Then the tens: 20 × 3 = 60. 60 + 12 = 72 pencils!'
+  },
+  m9: {
+    topic: 'Sorting · Order of Operations',
+    prompt: '⚡ Order of Operations: Decide which step comes FIRST for each expression — "⚡ × or ÷ First" or "🎯 Brackets ( ) First"!',
+    bins: [
+      { id: 'muldiv', label: '⚡ × or ÷ First' },
+      { id: 'bracket', label: '🎯 Brackets ( ) First' }
+    ],
+    items: [
+      { id: 'op1', emoji: '🧮', label: '12 + 4 × 5', bin: 'muldiv' },
+      { id: 'op2', emoji: '🧮', label: '(12 + 4) × 5', bin: 'bracket' },
+      { id: 'op3', emoji: '🧮', label: '30 − 18 ÷ 3', bin: 'muldiv' },
+      { id: 'op4', emoji: '🧮', label: '40 ÷ (2 + 6)', bin: 'bracket' }
+    ],
+    explanation: 'Order of operations rule: always calculate inside brackets ( ) first; otherwise do multiplication/division before addition/subtraction!'
+  },
+  m10: {
+    topic: 'Division with Remainder',
+    svg: () => svgFormulaBanner('50 ÷ 6 = 8 ... ?', 'Remainder must be less than 6', '#d97706', '#fffbeb'),
+    prompt: '50 sweets are shared equally among 6 pupils. Each pupil gets 8 sweets. How many sweets are left over?',
+    options: ['1 sweet', '2 sweets', '3 sweets', '4 sweets'],
+    answer: '2 sweets',
+    explanation: '6 × 8 = 48 sweets are given out, so 50 − 48 = 2 sweets are left over!'
+  },
+  m11: {
+    topic: 'Expression Builder · Word Problem',
+    prompt: '🧩 Build the Expression: There are 6 egg tarts in a box. Mum buys 4 boxes and eats 5 tarts. Tap the tiles in order to build the expression!',
+    explanation: 'First multiply to find the total tarts in 4 boxes: 6 × 4 = 24, then subtract the 5 eaten: 24 − 5 = 19!'
+  },
+  m12: {
+    topic: 'Mixed Operations with Brackets',
+    svg: () => svgFormulaBanner('(15 + 9) ÷ 4 = ?', 'Calculate inside brackets first!', '#d97706', '#fffbeb'),
+    prompt: 'Calculate (15 + 9) ÷ 4. What is the answer?',
+    options: ['4', '6', '8', '17'],
+    answer: '6',
+    explanation: 'Calculate inside the brackets first: 15 + 9 = 24, then divide: 24 ÷ 4 = 6!'
+  },
+  m13: {
+    topic: 'Pizza Maker · Fractions',
+    prompt: '🍕 Pizza Order 1: A customer ordered "3/8" of a cheese pizza! Tap the slices below to select exactly 3/8!',
+    explanation: 'The pizza is divided into 8 equal slices. Selecting 3 slices gives 3/8 (three-eighths)!'
+  },
+  m14: {
+    topic: 'Reading Fractions',
+    prompt: 'The circle is divided into 8 equal parts. What fraction of the whole circle is shaded blue?',
+    options: ['3/8', '5/8', '5/3', '6/8'],
+    answer: '5/8',
+    explanation: 'The denominator is 8 (total equal parts) and the numerator is 5 (shaded blue parts), so the fraction is 5/8!'
+  },
+  m15: {
+    topic: 'Pizza Maker · Fractions',
+    prompt: '🍕 Pizza Order 2: A customer wants "5/6" of a seafood pizza! Tap 5/6 out of the 6 slices!',
+    explanation: 'The pizza has 6 equal slices. Selecting 5 of them makes 5/6 — just 1/6 short of a whole pizza!'
+  },
+  m16: {
+    topic: 'Adding Like Fractions',
+    svg: () => svgFractionAdd(7, 2, 3, 'en'),
+    prompt: 'Calculate 2/7 + 3/7. What is the answer?',
+    options: ['5/14', '5/7', '6/7', '1/7'],
+    answer: '5/7',
+    explanation: 'When adding fractions with the same denominator, keep the denominator (7) unchanged and add the numerators: 2 + 3 = 5, giving 5/7!'
+  },
+  m17: {
+    topic: 'Pizza Maker · Fractions',
+    prompt: '🍕 Pizza Order 3: A customer wants "2/5" of a Hawaiian pizza! Tap 2/5 out of the 5 slices!',
+    explanation: 'The pizza is cut into 5 equal slices. Selecting 2 slices represents 2/5!'
+  },
+  m18: {
+    topic: 'Subtracting Like Fractions',
+    svg: () => svgFractionSub(8, 3, 'en'),
+    prompt: 'A pizza is cut into 8 equal slices. After eating 3/8 of the pizza, what fraction is left?',
+    options: ['3/8', '4/8', '5/8', '6/8'],
+    answer: '5/8',
+    explanation: '1 whole pizza = 8/8. Subtracting 3/8 gives 8/8 − 3/8 = 5/8!'
+  },
+  m19: {
+    topic: 'Interactive Clock',
+    prompt: '⏰ Set the Clock 1: Recess starts at 9:15! Tap the buttons below to set the clock to "9:15"!',
+    explanation: 'Adding 15 minutes to 9:00 gives 9:15, with the minute hand pointing at 3!'
+  },
+  m20: {
+    topic: 'Length (cm and mm)',
+    prompt: 'Look at the ruler in the diagram. How long is this pencil?',
+    options: ['5 cm 4 mm', '5 cm 6 mm', '6 cm 5 mm', '56 cm'],
+    answer: '5 cm 6 mm',
+    explanation: 'The pencil starts at 0 cm and its tip reaches 6 small divisions past 5 cm, so it is 5 cm 6 mm (56 mm) long!'
+  },
+  m21: {
+    topic: 'Interactive Clock',
+    prompt: '⏰ Set the Clock 2: School finishes at 3:45! Tap the buttons to set the clock to "3:45"!',
+    explanation: 'Adding 15 minutes to 3:30 gives 3:45, with the minute hand pointing at 9 (quarter to 4)!'
+  },
+  m22: {
+    topic: 'Capacity (mL)',
+    svg: () => drawBeaker(1000, 650, 100, 'en'),
+    prompt: 'How many millilitres (mL) of water are in the measuring beaker?',
+    options: ['600 mL', '650 mL', '700 mL', '750 mL'],
+    answer: '650 mL',
+    explanation: 'The water level is halfway between 600 mL and 700 mL, which is 650 mL!'
+  },
+  m23: {
+    topic: 'Interactive Clock',
+    prompt: '⏰ Set the Clock 3: The Maths Competition begins at 11:20! Tap the buttons to set the clock to "11:20"!',
+    explanation: 'From 11:00, tap "+15 min" once and "+5 min" once to reach 11:20, with the minute hand pointing at 4!'
+  },
+  m24: {
+    topic: 'Hong Kong Money',
+    svg: () => svgHKMoney('en'),
+    prompt: 'What is the total amount of the Hong Kong banknote and coins shown?',
+    options: ['HK$26.50', 'HK$27.00', 'HK$27.50', 'HK$28.00'],
+    answer: 'HK$27.50',
+    explanation: 'HK$20 + HK$5 + HK$2 = HK$27, plus 50 cents (HK$0.50), making HK$27.50 altogether!'
+  },
+  m25: {
+    topic: 'Sorting · Acute / Right / Obtuse Angles',
+    prompt: '📐 Angle Sorter: Sort the 4 angles into "Acute Angle", "Right Angle", and "Obtuse Angle"!',
+    bins: [
+      { id: 'acute', label: '📐 Acute (< 90°)' },
+      { id: 'right', label: '🟦 Right (= 90°)' },
+      { id: 'obtuse', label: '🪃 Obtuse (> 90°)' }
+    ],
+    items: [
+      { id: 'ang1', emoji: '🔺', label: '35° sharp tip', bin: 'acute' },
+      { id: 'ang2', emoji: '📘', label: '90° book corner', bin: 'right' },
+      { id: 'ang3', emoji: '🪭', label: '130° open fan', bin: 'obtuse' },
+      { id: 'ang4', emoji: '🍕', label: '60° pizza tip', bin: 'acute' }
+    ],
+    explanation: '35° and 60° are smaller than 90° (acute); 90° is a right angle; 130° is greater than 90° and less than 180° (obtuse)!'
+  },
+  m26: {
+    topic: 'Four Main Directions',
+    svg: () => drawCompassMap('en'),
+    prompt: 'According to the map, which direction should you walk from the School to reach the Park?',
+    options: ['East', 'South', 'West', 'North'],
+    answer: 'West',
+    explanation: 'North is at the top of the map, so West is to the left. The Park is to the left of the School, which is West!'
+  },
+  m27: {
+    topic: 'Sorting · Quadrilaterals',
+    prompt: '🔷 Shape Architect: Sort the 4 quadrilaterals into "Parallelogram Family (2 pairs of parallel sides)" or "Trapezium Family (only 1 pair of parallel sides)"!',
+    bins: [
+      { id: 'para', label: '🔷 Parallelogram Family' },
+      { id: 'trap', label: '🔶 Trapezium Family' }
+    ],
+    items: [
+      { id: 'q_sq', emoji: '🟦', label: 'Square', bin: 'para' },
+      { id: 'q_rect', emoji: '▭', label: 'Rectangle', bin: 'para' },
+      { id: 'q_rt', emoji: '📐', label: 'Right-angled trapezium', bin: 'trap' },
+      { id: 'q_iso', emoji: '⏢', label: 'Isosceles trapezium', bin: 'trap' }
+    ],
+    explanation: 'Squares and rectangles both have 2 pairs of parallel opposite sides (parallelogram family); right-angled and isosceles trapeziums have only 1 pair of parallel sides!'
+  },
+  m28: {
+    topic: 'Reading Bar Charts',
+    svg: () => drawBarChart('en'),
+    prompt: 'From the bar chart of Class 3A’s favourite fruits, how many more pupils like Apple than Orange?',
+    options: ['4 pupils', '6 pupils', '8 pupils', '22 pupils'],
+    answer: '6 pupils',
+    explanation: 'From the bar chart: Apple has 14 pupils and Orange has 8 pupils. Difference: 14 − 8 = 6 pupils!'
+  },
+  m29: {
+    topic: 'Sorting · Triangles',
+    prompt: '🔺 Triangle Lab: Sort the 4 triangles by their side lengths into "Equilateral Triangle" or "Isosceles Triangle"!',
+    bins: [
+      { id: 'equilateral', label: '🔺 Equilateral (3 equal sides)' },
+      { id: 'isosceles', label: '📐 Isosceles (2 equal sides)' }
+    ],
+    items: [
+      { id: 't1', emoji: '🔺', label: '5 cm, 5 cm, 5 cm', bin: 'equilateral' },
+      { id: 't2', emoji: '📐', label: '6 cm, 6 cm, 4 cm', bin: 'isosceles' },
+      { id: 't3', emoji: '🔺', label: '8 cm, 8 cm, 8 cm', bin: 'equilateral' },
+      { id: 't4', emoji: '📐', label: '7 cm, 7 cm, 10 cm', bin: 'isosceles' }
+    ],
+    explanation: 'Triangles with 3 equal sides (5,5,5 and 8,8,8) are equilateral triangles; triangles with 2 equal sides (6,6,4 and 7,7,10) are isosceles triangles!'
+  },
+  m30: {
+    topic: 'Quadrilaterals',
+    prompt: 'This quadrilateral has only one pair of parallel opposite sides (top and bottom). What is it called?',
+    options: ['Parallelogram', 'Rectangle', 'Trapezium', 'Square'],
+    answer: 'Trapezium',
+    explanation: 'A quadrilateral with only one pair of parallel opposite sides is called a trapezium!'
+  }
+};
+
+export function getStages(lang = getLang()) {
+  return lang === 'en' ? STAGES_EN : STAGES;
+}
+
+export function getChallenges(lang = getLang()) {
+  if (lang !== 'en') return CHALLENGES;
+  return CHALLENGES.map((c) => {
+    const en = CHALLENGES_EN_MAP[c.id];
+    if (!en) return c;
+    return { ...c, ...en };
+  });
+}

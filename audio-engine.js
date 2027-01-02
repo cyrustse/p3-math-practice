@@ -1,4 +1,5 @@
-// Web Audio 互動音效引擎 + 廣東話語音朗讀（小三數學樂園）
+// Web Audio interactive SFX engine + Bilingual TTS (Cantonese zh-HK / English en-GB)
+import { getLang } from './i18n.js';
 
 let audioCtx = null;
 let sfxEnabled = true;
@@ -91,11 +92,33 @@ export function playSfx(type) {
   }
 }
 
-export function speakCantonese(text) {
-  if (!('speechSynthesis' in window)) return;
+export function speakText(text, lang = getLang()) {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
-  const clean = String(text)
-    .replace(/[🔢⚡🍕⏰📐🗺️📝🧮🏅📕🌟🔥⭐🎉💡🎯📦✅]/g, '')
+  const stripped = String(text).replace(/[🔢⚡🍕⏰📐🗺️📝🧮🏅📕🌟🔥⭐🎉💡🎯📦✅🧩🔷🔶🔺]/g, '');
+
+  if (lang === 'en') {
+    const clean = stripped
+      .replace(/(\d+)\s*\/\s*(\d+)/g, '$1 over $2')
+      .replace(/−/g, ' minus ')
+      .replace(/×/g, ' times ')
+      .replace(/÷/g, ' divided by ')
+      .replace(/=/g, ' equals ')
+      .replace(/HK\$/g, 'Hong Kong dollars ');
+    const utter = new SpeechSynthesisUtterance(clean);
+    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    const enVoice =
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en-gb')) ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en-us')) ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
+    if (enVoice) utter.voice = enVoice;
+    utter.lang = enVoice ? enVoice.lang : 'en-GB';
+    utter.rate = 0.95;
+    window.speechSynthesis.speak(utter);
+    return;
+  }
+
+  const clean = stripped
     .replace(/\//g, ' 分之 ')
     .replace(/−/g, ' 減 ')
     .replace(/×/g, ' 乘 ')
@@ -104,4 +127,8 @@ export function speakCantonese(text) {
   utter.lang = 'zh-HK';
   utter.rate = 0.94;
   window.speechSynthesis.speak(utter);
+}
+
+export function speakCantonese(text) {
+  return speakText(text, getLang());
 }
